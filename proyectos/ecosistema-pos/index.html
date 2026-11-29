@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecosistema POS, Inventario y Trazabilidad | Linares.IT</title>
+  <meta name="description"
+    content="Caso de estudio: plataforma integral POS Android, Kardex inmutable y automatización de compras con IA aplicada a procesos operativos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: {
+              950: '#080D1A',
+              900: '#0B1120',
+              800: '#131C31',
+              700: '#1C2742',
+            },
+            brand: {
+              400: '#60A5FA',
+              500: '#3B82F6',
+              600: '#2563EB',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 1. Barra de progreso de lectura atada al scroll del documento */
+    @keyframes scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .reading-progress {
+      transform-origin: left;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* 2. Revelado narrativo de bloques de texto */
+    @keyframes reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(36px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-text {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 32%;
+    }
+
+    /* 3. Zoom suave + nitidez para imágenes de producto */
+    @keyframes reveal-media {
+      from {
+        opacity: 0.25;
+        transform: scale(0.92) translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .scroll-media {
+      animation: reveal-media linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 42%;
+    }
+
+    /* Respetar preferencia de movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+
+      .reading-progress,
+      .scroll-text,
+      .scroll-media {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="relative bg-surface-900 text-slate-200 font-sans antialiased selection:bg-brand-500/30 selection:text-white">
+
+  <!-- Fondo atmosférico fijo (usuario operando la app + degradado difuminado) -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <img src="./assets/bg-operacion-pos.webp" alt="" aria-hidden="true"
+      class="h-full w-full object-cover opacity-15 blur-sm scale-105" />
+    <div class="absolute inset-0 bg-gradient-to-b from-surface-950/90 via-surface-900/92 to-surface-950"></div>
+  </div>
+
+  <!-- Navegación superior + barra de progreso -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-surface-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="../../#proyectos"
+        class="inline-flex items-center gap-2 font-mono text-xs text-slate-400 hover:text-white transition-colors">
+        <span>←</span>
+        <span>Volver al Portafolio</span>
+      </a>
+
+      <a href="../../" class="flex items-center gap-2.5 group">
+        <span
+          class="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-surface-800 font-mono text-xs font-bold text-white group-hover:border-brand-500 transition-colors">
+          EL
+        </span>
+        <span class="hidden sm:inline text-xs font-semibold tracking-wider text-slate-300">
+          LINARES<span class="text-brand-400">.IT</span>
+        </span>
+      </a>
+    </div>
+    <!-- Indicador dinámico de progreso -->
+    <div class="reading-progress h-0.5 w-full bg-gradient-to-r from-brand-600 via-brand-400 to-amber-400"></div>
+  </header>
+
+  <!-- HERO DEL PROYECTO -->
+  <section class="mx-auto max-w-5xl px-6 pt-16 pb-20 text-center md:pt-24">
+    <div
+      class="inline-flex items-center gap-2 rounded-md border border-amber-500/20 bg-amber-500/10 px-3 py-1 font-mono text-xs font-medium text-amber-400">
+      CASO DE ESTUDIO · ARQUITECTURA END-TO-END · REPO PRIVADO
+    </div>
+
+    <h1 class="mt-5 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+      Ecosistema POS, Inventario y Trazabilidad Operativa
+    </h1>
+
+    <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+      De la captura manual y el desfase de bodega a una operación sincronizada: punto de venta nativo en Android,
+      Kardex auditado por cadena de movimientos e ingesta automática de facturas con IA.
+    </p>
+
+    <!-- Métricas / Pilares clave -->
+    <div class="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
+      <div class="rounded-xl border border-slate-800/80 bg-surface-800/60 p-4 backdrop-blur-sm">
+        <div class="font-mono text-xs text-brand-400">CONTINUIDAD</div>
+        <div class="mt-1 text-sm font-semibold text-white">Venta sin bloqueos en mesón</div>
+      </div>
+      <div class="rounded-xl border border-slate-800/80 bg-surface-800/60 p-4 backdrop-blur-sm">
+        <div class="font-mono text-xs text-emerald-400">TRAZABILIDAD</div>
+        <div class="mt-1 text-sm font-semibold text-white">stockActual = Σ movimientos</div>
+      </div>
+      <div class="rounded-xl border border-slate-800/80 bg-surface-800/60 p-4 backdrop-blur-sm">
+        <div class="font-mono text-xs text-amber-400">IA APLICADA</div>
+        <div class="mt-1 text-sm font-semibold text-white">OCR de facturas a JSON estricto</div>
+      </div>
+    </div>
+
+    <!-- Imagen Principal Hero -->
+    <div
+      class="scroll-media mt-12 overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-2xl">
+      <img src="./assets/01-hero-tablet-zebra.webp"
+        alt="Estación POS en mesón con tablet y lector de código de barras Zebra"
+        class="w-full max-h-[520px] rounded-xl object-cover" />
+    </div>
+  </section>
+
+  <!-- NARRATIVA EN 4 ESCENAS (SCROLL-DRIVEN) -->
+  <main class="mx-auto max-w-6xl space-y-24 px-6 py-12 md:space-y-32">
+
+    <!-- ESCENA 01 -->
+    <section class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="scroll-text lg:col-span-5">
+        <span class="font-mono text-xs font-medium text-brand-400">01 // EL RETO OPERATIVO</span>
+        <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+          Fricción en venta y desfase de stock
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          En operación comercial y de bodega, la captura manual genera lentitud en la atención al cliente, diferencias
+          constantes entre el inventario físico y el teórico, y exposición innecesaria de márgenes y costos de compra.
+        </p>
+        <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+            <span>Errores de digitación al ingresar mercadería y facturas de proveedores.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+            <span>Falta de visibilidad en tiempo real sobre quiebres de stock y margen real.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="scroll-media lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
+          <img src="./assets/02-reto-operativo.webp"
+            alt="Escena 1: Contexto del reto operativo en bodega y punto de venta"
+            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 02 (Invertida en desktop) -->
+    <section class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="scroll-media order-2 lg:order-1 lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
+          <img src="./assets/03-pos-android.webp"
+            alt="Escena 2: Aplicación nativa Android POS con categorías y toma rápida de pedidos"
+            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="scroll-text order-1 lg:order-2 lg:col-span-5">
+        <span class="font-mono text-xs font-medium text-brand-400">02 // OPERACIÓN EN TERRENO (ANDROID)</span>
+        <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+          POS nativo con continuidad transaccional
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          Interfaz nativa en Kotlin y Jetpack Compose diseñada para velocidad en mesón y ruta: escaneo inmediato con
+          lector inalámbrico, selector Detalle/Mayorista en un toque y blindaje total de costos internos.
+        </p>
+        <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
+            <span>Manejo inteligente de stock negativo: aísla desviaciones sin frenar la venta.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
+            <span>Navegación táctil por líneas de negocio y búsqueda instantánea por código de barras.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ESCENA 03 -->
+    <section class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="scroll-text lg:col-span-5">
+        <span class="font-mono text-xs font-medium text-brand-400">03 // GOBERNANZA Y KARDEX</span>
+        <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+          Trazabilidad inmutable y control de márgenes
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          Consola web administrativa con libro mayor de inventario auditado por secuencia de movimientos, cálculo de
+          margen bruto en tiempo real, validación de proveedores y control de acceso multi-dispositivo.
+        </p>
+        <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+            <span>Bloqueo transaccional que garantiza consistencia ante ventas concurrentes.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+            <span>Reportes ejecutivos de rentabilidad por categoría, producto y período.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="scroll-media lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
+          <img src="./assets/04-kardex-web.webp"
+            alt="Escena 3: Panel administrativo web con Kardex inmutable y KPIs de margen"
+            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 04 (Invertida en desktop) -->
+    <section class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="scroll-media order-2 lg:order-1 lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
+          <img src="./assets/05-ia-ocr-facturas.webp"
+            alt="Escena 4: Ingesta OCR de facturas de proveedores con salida JSON estructurada"
+            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="scroll-text order-1 lg:order-2 lg:col-span-5">
+        <span class="font-mono text-xs font-medium text-brand-400">04 // IA APLICADA A DOCUMENTOS</span>
+        <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+          OCR de facturas con salida estructurada
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          Procesamiento de facturas de proveedores mediante modelos multimodales con esquema JSON estricto,
+          <span class="text-slate-200">Role Prompting</span> y <span class="text-slate-200">guardrails</span> de
+          negocio para conciliar compras contra el inventario sin digitación manual.
+        </p>
+        <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+            <span>Validación automática de totales, cantidades y actualización de costos unitarios.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+            <span>Reducción drástica del tiempo administrativo en recepción de mercadería.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- STACK Y CIERRE / CTA -->
+  <section class="mx-auto mt-16 max-w-4xl px-6 py-20 text-center border-t border-slate-800/60">
+    <p class="font-mono text-xs uppercase tracking-widest text-slate-400">Stack de la Solución</p>
+    <div class="mt-4 flex flex-wrap justify-center gap-2.5 font-mono text-xs">
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">Kotlin · Jetpack
+        Compose</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">Node.js</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">React</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">PostgreSQL</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">Gemini API</span>
+    </div>
+
+    <div class="mt-12 rounded-2xl border border-slate-800 bg-surface-800/60 p-8 sm:p-10 backdrop-blur-sm">
+      <h2 class="text-xl font-bold text-white sm:text-2xl">
+        ¿Buscas una arquitectura similar para tu operación?
+      </h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm text-slate-400">
+        Conversemos sobre cómo integrar aplicaciones móviles, trazabilidad de inventario o automatización documental con
+        IA en tu empresa.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+        <a href="../../#contacto"
+          class="rounded-lg bg-brand-600 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-500 transition-colors">
+          Consultar sobre esta arquitectura →
+        </a>
+        <a href="../../#proyectos"
+          class="rounded-lg border border-slate-700 bg-surface-900 px-6 py-3 text-sm font-semibold text-slate-300 hover:border-slate-500 hover:text-white transition-colors">
+          Ver más proyectos
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navegación entre proyectos -->
+  <nav aria-label="Navegación entre proyectos" class="mx-auto max-w-4xl px-6 pb-16">
+    <div class="grid gap-4 border-t border-slate-800/60 pt-8 sm:grid-cols-2">
+      <a href="../../#proyectos"
+        class="group flex flex-col rounded-xl border border-slate-800 bg-surface-800/40 p-5 hover:border-brand-500/60 transition-colors">
+        <span class="font-mono text-xs text-slate-500">← VOLVER AL PORTAFOLIO</span>
+        <span class="mt-1 text-sm font-semibold text-slate-200 group-hover:text-white">
+          Todos los proyectos y repositorios
+        </span>
+      </a>
+
+      <a href="../spec-audit/"
+        class="group flex flex-col items-start sm:items-end rounded-xl border border-slate-800 bg-surface-800/40 p-5 hover:border-brand-500/60 transition-colors text-left sm:text-right">
+        <span class="font-mono text-xs text-brand-400">SIGUIENTE PROYECTO →</span>
+        <span class="mt-1 text-sm font-semibold text-slate-200 group-hover:text-white">
+          Spec-Audit (CLI + GUI · Open Source)
+        </span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-surface-950/90 py-8">
+    <div
+      class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-slate-500 sm:flex-row">
+      <div class="font-mono font-semibold text-slate-300">LINARES<span class="text-brand-400">.IT</span></div>
+      <div>© 2026 Eduardo Linares Peñailillo · Santiago, Chile</div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
