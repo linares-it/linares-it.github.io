@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suite SAP ABAP MT940 | Carga Masiva de Cartolas · Linares.IT</title>
+  <meta name="description"
+    content="Caso de estudio: suite empresarial en SAP ECC FI con ABAP OO para carga masiva de cartolas bancarias MT940, menú Dynpro, reintentos ALV, auditoría SLG1 y reportes SCOT/SOST." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: {
+              950: '#080D1A',
+              900: '#0B1120',
+              800: '#131C31',
+              700: '#1C2742',
+            },
+            brand: {
+              400: '#60A5FA',
+              500: '#3B82F6',
+              600: '#2563EB',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 1. Barra de progreso de lectura atada al scroll del documento */
+    @keyframes scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .reading-progress {
+      transform-origin: left;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* 2. Revelado narrativo de bloques de texto */
+    @keyframes reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(36px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-text {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 32%;
+    }
+
+    /* 3. Zoom suave + nitidez para imágenes de producto */
+    @keyframes reveal-media {
+      from {
+        opacity: 0.25;
+        transform: scale(0.92) translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .scroll-media {
+      animation: reveal-media linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 42%;
+    }
+
+    /* Respetar preferencia de movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+
+      .reading-progress,
+      .scroll-text,
+      .scroll-media {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="relative bg-surface-900 text-slate-200 font-sans antialiased selection:bg-brand-500/30 selection:text-white">
+
+  <!-- Fondo atmosférico fijo -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <img src="./assets/hero-mt940.webp" alt="" aria-hidden="true"
+      class="h-full w-full object-cover opacity-15 blur-sm scale-105" />
+    <div class="absolute inset-0 bg-gradient-to-b from-surface-950/90 via-surface-900/92 to-surface-950"></div>
+  </div>
+
+  <!-- Navegación superior + barra de progreso -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-surface-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="../../#proyectos"
+        class="inline-flex items-center gap-2 font-mono text-xs text-slate-400 hover:text-white transition-colors">
+        <span>←</span>
+        <span>Volver al Portafolio</span>
+      </a>
+
+      <a href="../../" class="flex items-center gap-2.5 group">
+        <span
+          class="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-surface-800 font-mono text-xs font-bold text-white group-hover:border-brand-500 transition-colors">
+          EL
+        </span>
+        <span class="hidden sm:inline text-xs font-semibold tracking-wider text-slate-300">
+          LINARES<span class="text-brand-400">.IT</span>
+        </span>
+      </a>
+    </div>
+    <!-- Indicador dinámico de progreso -->
+    <div class="reading-progress h-0.5 w-full bg-gradient-to-r from-brand-600 via-brand-400 to-emerald-400"></div>
+  </header>
+
+  <!-- HERO DEL PROYECTO -->
+  <section class="mx-auto max-w-5xl px-6 pt-16 pb-20 text-center md:pt-24">
+    <div
+      class="inline-flex items-center gap-2 rounded-md border border-brand-500/20 bg-brand-500/10 px-3 py-1 font-mono text-xs font-medium text-brand-400">
+      SAP ECC FI · SUITE MT940 · ABAP OO
+    </div>
+
+    <h1 class="mt-5 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+      Carga Masiva y Orquestación de Cartolas Bancarias MT940
+    </h1>
+
+    <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+      Solución empresarial en SAP ECC construida para superar las limitaciones operativas de la transacción estándar
+      <code class="font-mono text-sm text-brand-400">FF_5</code>. Integra parametrización sin código, motor desacoplado
+      en ABAP OO, gestión de reintentos con monitor ALV, auditoría en <code
+        class="font-mono text-sm text-brand-400">SLG1</code> y reportes automáticos vía <code
+        class="font-mono text-sm text-brand-400">SCOT/SOST</code>.
+    </p>
+
+    <!-- Tags técnicos -->
+    <div class="mx-auto mt-7 flex max-w-3xl flex-wrap justify-center gap-2 font-mono text-xs">
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1 text-slate-300">SAP ECC (FI)</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1 text-slate-300">ABAP OO</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1 text-slate-300">AL11 / EPS2</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1 text-slate-300">ALV Grid</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1 text-slate-300">SLG1</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1 text-slate-300">SCOT / SOST</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1 text-slate-300">abapGit</span>
+    </div>
+
+    <!-- Métricas / Pilares clave -->
+    <div class="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
+      <div class="rounded-xl border border-slate-800/80 bg-surface-800/60 p-4 backdrop-blur-sm">
+        <div class="font-mono text-xs text-brand-400">CONTROL ZFI0022</div>
+        <div class="mt-1 text-sm font-semibold text-white">Orquestación sobre FF_5</div>
+      </div>
+      <div class="rounded-xl border border-slate-800/80 bg-surface-800/60 p-4 backdrop-blur-sm">
+        <div class="font-mono text-xs text-emerald-400">RESILIENCIA ZFI0024</div>
+        <div class="mt-1 text-sm font-semibold text-white">Reintentos, ALV y Carga Manual</div>
+      </div>
+      <div class="rounded-xl border border-slate-800/80 bg-surface-800/60 p-4 backdrop-blur-sm">
+        <div class="font-mono text-xs text-amber-400">AUDITORÍA</div>
+        <div class="mt-1 text-sm font-semibold text-white">Log SLG1 y Reporte SCOT/SOST</div>
+      </div>
+    </div>
+
+    <!-- Imagen Principal Hero -->
+    <div
+      class="scroll-media mt-12 overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-2xl">
+      <img src="./assets/hero-mt940.webp"
+        alt="Vista general de la suite SAP ECC FI para carga masiva y orquestación de cartolas bancarias MT940"
+        class="w-full max-h-[520px] rounded-xl object-cover" />
+    </div>
+  </section>
+
+  <!-- NARRATIVA EN 4 ESCENAS (SCROLL-DRIVEN) -->
+  <main class="mx-auto max-w-6xl space-y-24 px-6 py-12 md:space-y-32">
+
+    <!-- ESCENA 01 -->
+    <section class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="scroll-text lg:col-span-5">
+        <span class="font-mono text-xs font-medium text-brand-400">01 // FLEXIBILIDAD SOBRE EL ESTÁNDAR FF_5</span>
+        <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+          Carga masiva de cartolas MT940 con barra de control integrada
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          Ante la rigidez de la transacción estándar <code class="font-mono text-xs text-slate-200">FF_5</code> para
+          operar múltiples bancos y excepciones diarias, esta herramienta centraliza la carga masiva desde <code
+            class="font-mono text-xs text-slate-200">AL11</code> en una sola pantalla de selección (<code
+            class="font-mono text-xs text-brand-400">ZFI0022</code>). Junto al icono estándar Ejecutar (<code
+            class="font-mono text-xs text-slate-200">F8</code>), incorpora una barra de herramientas propia con acceso
+          directo a configuración, módulo de reintentos y log diario <code
+            class="font-mono text-xs text-slate-200">SLG1</code>.
+        </p>
+        <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
+            <span>Acceso en un clic desde la toolbar ABAP (<code
+                class="font-mono text-xs text-slate-300">icon_tools</code>, <code
+                class="font-mono text-xs text-slate-300">icon_job</code>, <code
+                class="font-mono text-xs text-slate-300">icon_display_more</code>) sin memorizar múltiples
+              transacciones (<code class="font-mono text-xs text-slate-300">ZFI193</code>–<code
+                class="font-mono text-xs text-slate-300">ZFI199</code>).</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
+            <span>Procesamiento desatendido y flexible preparado para integrarse con archivos depositados por ETL en el
+              servidor de aplicaciones.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="scroll-media lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
+          <img src="./assets/escena-01-toolbar-zfi0022.webp"
+            alt="Escena 1: Pantalla principal ZFI0022 con barra de herramientas integrada en SAP ECC"
+            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 02 (Invertida en desktop) -->
+    <section class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="scroll-media order-2 lg:order-1 lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
+          <img src="./assets/escena-02-menu-zfi0023.webp"
+            alt="Escena 2: Menú Dynpro ZFI0023 para parametrización funcional de rutas AL11 y cuentas sustitutas"
+            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="scroll-text order-1 lg:order-2 lg:col-span-5">
+        <span class="font-mono text-xs font-medium text-brand-400">02 // MENÚ DYNPRO DE PARAMETRIZACIÓN</span>
+        <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+          Configuración desacoplada sin tocar código ABAP
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          Al presionar el botón de herramientas en la barra principal, se despliega una pantalla Dynpro dedicada (<code
+            class="font-mono text-xs text-brand-400">ZFI0023</code>) con 5 botones alineados verticalmente que despachan
+          directamente a vistas <code class="font-mono text-xs text-slate-200">SM30</code> y <code
+            class="font-mono text-xs text-slate-200">GS02</code>. Permite mantener reglas críticas como la Cuenta
+          Bancaria Sustituta (<code class="font-mono text-xs text-slate-200">ZBANKN_SUBSTITUTE</code>), las rutas de
+          servidor en <code class="font-mono text-xs text-slate-200">AL11</code> (<code
+            class="font-mono text-xs text-slate-200">ZFI_RUTA_MT940</code>) y los tipos de proceso por banco (<code
+            class="font-mono text-xs text-slate-200">ZFI_BANCO_PROCE</code>).
+        </p>
+        <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+            <span>Autonomía total para el equipo funcional al incorporar nuevos bancos, cuentas sustitutas o rutas de
+              directorio.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+            <span>Cero despliegues de código para ajustes de operación diaria en SAP FI.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ESCENA 03 -->
+    <section class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="scroll-text lg:col-span-5">
+        <span class="font-mono text-xs font-medium text-brand-400">03 // CONTROL DE EXCEPCIONES Y REPROCESO</span>
+        <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+          Resiliencia operativa en 3 modos: Reintento, ALV y Carga Manual
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          Desde la barra principal se accede al módulo de reintentos (<code
+            class="font-mono text-xs text-brand-400">ZFI0024</code>), estructurado en 3 Radio Button Groups claros: (1)
+          Reintento automático, que invoca al programa principal vía <code
+            class="font-mono text-xs text-slate-200">SUBMIT</code> leyendo los fallos desde <code
+            class="font-mono text-xs text-slate-200">ZFI_RETRY_MT940</code> para marcarlos como Procesado o incrementar
+          su contador de intentos; (2) Visualización ALV, para auditar registros erróneos y reprocesados; y (3) Carga
+          manual a <code class="font-mono text-xs text-slate-200">AL11</code> (<code
+            class="font-mono text-xs text-brand-400">ZFI0025</code>), pensada para contingencias cuando un archivo no
+          llega por el flujo habitual de ETL.
+        </p>
+        <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+            <span>Recuperación inmediata de cartolas fallidas sin intervención de Basis ni manipulación manual en
+              <code class="font-mono text-xs text-slate-300">AL11</code>.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+            <span>Visibilidad completa en grilla ALV del historial de intentos y estado por archivo.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="scroll-media lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
+          <img src="./assets/escena-03-reintentos-zfi0024.webp"
+            alt="Escena 3: Módulo de reintentos ZFI0024 con modos de reproceso, monitor ALV y carga manual ZFI0025"
+            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 04 (Invertida en desktop) -->
+    <section class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="scroll-media order-2 lg:order-1 lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
+          <img src="./assets/escena-04-slg1-sost.webp"
+            alt="Escena 4: Auditoría filtrada en SLG1 y reporte HTML automático vía SCOT/SOST"
+            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="scroll-text order-1 lg:order-2 lg:col-span-5">
+        <span class="font-mono text-xs font-medium text-brand-400">04 // TRAZABILIDAD Y NOTIFICACIÓN AUTOMÁTICA</span>
+        <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+          Log filtrado en SLG1 y reporte ejecutivo por correo
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          Cada corrida queda auditada en el Application Log estándar de SAP (<code
+            class="font-mono text-xs text-slate-200">SLG1</code>) bajo un objeto propio (<code
+            class="font-mono text-xs text-brand-400">ZFI0022</code>), accesible y prefiltrado al día en curso desde la
+          barra principal. Al finalizar, el motor envía automáticamente vía <code
+            class="font-mono text-xs text-slate-200">SCOT/SOST</code> un correo HTML estructurado con dos tablas: un
+          cuadro resumen por banco (Errores, Procesados, Total) y el detalle archivo por archivo (Banco, Sociedad,
+          Cartola, Acción y Error).
+        </p>
+        <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
+            <span>Diagnóstico instantáneo en <code class="font-mono text-xs text-slate-300">SLG1</code> sin buscar entre
+              miles de logs genéricos de SAP.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
+            <span>Visibilidad proactiva para Tesorería y TI directo en su bandeja de entrada tras cada ejecución o
+              reintento.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- STACK, ARQUITECTURA REFACTORIZADA Y CIERRE / CTA -->
+  <section class="mx-auto mt-16 max-w-4xl px-6 py-20 text-center border-t border-slate-800/60">
+    <p class="font-mono text-xs uppercase tracking-widest text-slate-400">Stack de la Solución</p>
+    <div class="mt-4 flex flex-wrap justify-center gap-2.5 font-mono text-xs">
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">SAP ECC (FI)</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">ABAP OO</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">AL11 / EPS2</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">ALV Grid</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">SLG1</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">SCOT / SOST</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">abapGit</span>
+    </div>
+
+    <!-- Bloque breve de Arquitectura Refactorizada -->
+    <div class="mt-10 rounded-2xl border border-slate-800 bg-surface-800/50 p-6 sm:p-8 text-left backdrop-blur-sm">
+      <div class="font-mono text-xs uppercase tracking-wider text-brand-400">Arquitectura Refactorizada</div>
+      <h2 class="mt-2 text-lg font-bold text-white sm:text-xl">
+        Motor desacoplado por interfaces en ABAP OO y versionado con abapGit
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-300">
+        La lógica de negocio se aísla de la capa de presentación y de las llamadas estándar mediante contratos claros:
+        el orquestador <code class="font-mono text-xs text-brand-400">ZFI_PROCESSOR</code> implementa <code
+          class="font-mono text-xs text-brand-400">ZIF_FI_PROCESSOR</code> y delega la interacción con el núcleo SAP a
+        través de <code class="font-mono text-xs text-brand-400">ZIF_FI_MT940_CORE</code> y su adaptador <code
+          class="font-mono text-xs text-brand-400">LCL_SAP_CORE_ADAPTER</code>. Todo el paquete se gestiona con
+        versionamiento en <code class="font-mono text-xs text-slate-200">abapGit</code> para garantizar trazabilidad de
+        cambios y portabilidad entre ambientes.
+      </p>
+    </div>
+
+    <div class="mt-8 rounded-2xl border border-slate-800 bg-surface-800/60 p-8 sm:p-10 backdrop-blur-sm">
+      <h2 class="text-xl font-bold text-white sm:text-2xl">
+        ¿Buscas modernizar procesos críticos en SAP ECC o S/4HANA?
+      </h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm text-slate-400">
+        Conversemos sobre cómo diseñar soluciones ABAP OO mantenibles, desacopladas y con trazabilidad operativa de
+        extremo a extremo.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+        <a href="../../#contacto"
+          class="rounded-lg bg-brand-600 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-500 transition-colors">
+          Consultar sobre esta arquitectura →
+        </a>
+        <a href="../../#proyectos"
+          class="rounded-lg border border-slate-700 bg-surface-900 px-6 py-3 text-sm font-semibold text-slate-300 hover:border-slate-500 hover:text-white transition-colors">
+          Volver al Portafolio
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navegación entre proyectos -->
+  <nav aria-label="Navegación entre proyectos" class="mx-auto max-w-4xl px-6 pb-16">
+    <div class="grid gap-4 border-t border-slate-800/60 pt-8 sm:grid-cols-2">
+      <a href="../../#proyectos"
+        class="group flex flex-col rounded-xl border border-slate-800 bg-surface-800/40 p-5 hover:border-brand-500/60 transition-colors">
+        <span class="font-mono text-xs text-slate-500">← VOLVER AL PORTAFOLIO</span>
+        <span class="mt-1 text-sm font-semibold text-slate-200 group-hover:text-white">
+          Todos los proyectos y repositorios
+        </span>
+      </a>
+
+      <a href="../ecosistema-pos/"
+        class="group flex flex-col items-start sm:items-end rounded-xl border border-slate-800 bg-surface-800/40 p-5 hover:border-brand-500/60 transition-colors text-left sm:text-right">
+        <span class="font-mono text-xs text-amber-400">SIGUIENTE PROYECTO →</span>
+        <span class="mt-1 text-sm font-semibold text-slate-200 group-hover:text-white">
+          Ecosistema POS e Inventario
+        </span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-surface-950/90 py-8">
+    <div
+      class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-slate-500 sm:flex-row">
+      <div class="font-mono font-semibold text-slate-300">LINARES<span class="text-brand-400">.IT</span></div>
+      <div>© 2026 Eduardo Linares Peñailillo · Santiago, Chile</div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

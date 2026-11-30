@@ -190,7 +190,7 @@
 
       <!-- Controles del Carrusel -->
       <div class="flex items-center gap-2">
-        <span id="carousel-counter" class="mr-2 font-mono text-xs text-slate-400">01 / 02</span>
+        <span id="carousel-counter" class="mr-2 font-mono text-xs text-slate-400">01 / 03</span>
         <button id="carousel-prev" type="button" aria-label="Proyecto anterior"
           class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-surface-800/70 text-slate-300 transition-colors hover:border-brand-500 hover:text-white cursor-pointer">
           ←
@@ -331,6 +331,73 @@
           </div>
         </div>
       </article>
+
+      <!-- SLIDE 3: Suite SAP ABAP MT940 -->
+      <article class="min-w-full snap-center overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/70">
+        <div class="grid lg:grid-cols-12">
+          <!-- Contenido -->
+          <div class="p-8 md:p-10 lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <div
+                class="inline-flex items-center gap-2 rounded-md bg-brand-500/10 border border-brand-500/20 px-2.5 py-1 font-mono text-xs font-medium text-brand-400">
+                SAP ECC FI · ARQUITECTURA ABAP OO
+              </div>
+              <h3 class="mt-4 text-2xl font-bold text-white sm:text-3xl">
+                Suite de Carga Masiva de Cartolas Bancarias MT940
+              </h3>
+              <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                Herramienta empresarial en SAP ECC diseñada para superar la rigidez de la transacción estándar FF_5:
+                orquestación desacoplada en ABAP OO, barra de control integrada, gestión resiliente de reintentos y
+                trazabilidad completa en SLG1 y SCOT/SOST.
+              </p>
+
+              <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
+                  <span><strong class="text-slate-200">Control y Parametrización Sin Código:</strong> Barra de herramientas
+                    propia en <code class="font-mono text-xs text-slate-300">ZFI0022</code> con acceso directo a menú Dynpro
+                    (<code class="font-mono text-xs text-slate-300">ZFI0023</code>) para rutas AL11 y Cuenta Bancaria
+                    Sustituta.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
+                  <span><strong class="text-slate-200">Resiliencia Operativa:</strong> Módulo de reintentos
+                    (<code class="font-mono text-xs text-slate-300">ZFI0024</code>) con reproceso automático vía
+                    <code class="font-mono text-xs text-slate-300">SUBMIT</code>, monitor ALV y carga manual excepcional a
+                    AL11 (<code class="font-mono text-xs text-slate-300">ZFI0025</code>).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
+                  <span><strong class="text-slate-200">Auditoría y Alertas Automáticas:</strong> Log filtrado por objeto
+                    propio en <code class="font-mono text-xs text-slate-300">SLG1</code> e informe HTML automático vía
+                    <code class="font-mono text-xs text-slate-300">SCOT/SOST</code> con resumen por banco y detalle de
+                    archivos.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a href="./proyectos/sap-abap-mt940/"
+                class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-500 transition-colors">
+                Ver Caso de Uso e información del proyecto
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <span class="font-mono text-xs text-slate-500">SAP ECC · ABAP OO · FI · ALV · SLG1 · SCOT/SOST · abapGit</span>
+            </div>
+          </div>
+
+          <!-- Imagen Representativa del Producto -->
+          <div
+            class="border-t border-slate-800 bg-surface-950/90 p-6 md:p-8 lg:col-span-5 lg:border-l lg:border-t-0 flex items-center justify-center">
+            <img src="./assets/carousel/sap-mt940-card.webp"
+              alt="Interfaz SAP ECC ZFI0022 para carga masiva de cartolas bancarias MT940"
+              class="w-full h-64 sm:h-80 lg:h-full max-h-[420px] object-cover rounded-xl border border-slate-800 shadow-xl"
+              loading="lazy" />
+          </div>
+        </div>
+      </article>
     </div>
 
     <!-- Indicadores (Dots) -->
@@ -338,6 +405,8 @@
       <button type="button" data-index="0" aria-label="Ir al proyecto 1"
         class="h-2 w-6 rounded-full bg-brand-500 transition-all cursor-pointer"></button>
       <button type="button" data-index="1" aria-label="Ir al proyecto 2"
+        class="h-2 w-2 rounded-full bg-slate-700 hover:bg-slate-500 transition-all cursor-pointer"></button>
+      <button type="button" data-index="2" aria-label="Ir al proyecto 3"
         class="h-2 w-2 rounded-full bg-slate-700 hover:bg-slate-500 transition-all cursor-pointer"></button>
     </div>
 
