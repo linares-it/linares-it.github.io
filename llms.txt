@@ -1,6 +1,6 @@
 # Eduardo Linares Peñailillo (Linares-IT)
 
-> Senior SAP ABAP Technical Consultant, Software Architect & AI Solutions Engineer based in Santiago, Chile. Enterprise consulting experience across Chile, Colombia, and Argentina.
+> Software Developer con foco en SAP (ECC y S/4HANA), ABAP OO, integraciones (OData, SOAP/REST), soporte AMS nivel 3 y aplicaciones a medida con Python, C#/ASP.NET, Android, SQL e IA aplicada. Santiago, Chile.
 
 ## Core Specialties
 - **SAP ECC & S/4HANA:** ABAP OO, ABAP RAP, SAP BTP, CAP, Fiori Elements, OData, BAdIs, Enhancements, FI Bank Statement Automation (MT940).
@@ -17,4 +17,4 @@
 ## Official Profiles
 - Website: https://linares-it.github.io/
 - GitHub: https://github.com/linares-it
-- LinkedIn: https://www.linkedin.com/in/eduardo-linares-sap-ai
+- LinkedIn: https://www.linkedin.com/in/linares-it
