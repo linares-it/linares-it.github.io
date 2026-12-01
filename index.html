@@ -232,66 +232,56 @@
     <!-- Track deslizable (Scroll Snap) -->
     <div id="projects-carousel"
       class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      <!-- SLIDE 1: Ecosistema POS (Repo Privado) -->
+      <!-- SLIDE 1: Servicio Técnico (Plataforma de Gestión Integral) -->
       <article class="min-w-full snap-center overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/70">
-        <div class="grid lg:grid-cols-12">
-          <!-- Moat -->
-          <div class="p-8 md:p-10 lg:col-span-7 flex flex-col justify-between">
-            <div>
-              <div
-                class="inline-flex items-center gap-2 rounded-md bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 font-mono text-xs font-medium text-amber-400">
-                CASO DE ESTUDIO · ARQUITECTURA END-TO-END
-              </div>
-              <h3 class="mt-4 text-2xl font-bold text-white sm:text-3xl">
-                Ecosistema POS, Inventario y Trazabilidad Operativa
-              </h3>
-              <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Plataforma integral para operación comercial, punto de venta y control de bodega: aplicación nativa
-                Android en terreno, panel web administrativo con trazabilidad inmutable de movimientos y automatización
-                documental con IA.
-              </p>
+        <div class="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
+          <div class="space-y-5 lg:col-span-7">
+            <span class="inline-flex items-center rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 font-mono text-xs font-medium tracking-wider text-brand-400">
+              BLAZOR SERVER · .NET · SQL SERVER · RBAC
+            </span>
 
-              <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
-                  <span><strong class="text-slate-200">Operación en Punto de Venta (Android):</strong> Toma rápida de
-                    pedidos con separación de precios Detalle/Mayorista, continuidad transaccional y blindaje de costos
-                    internos.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
-                  <span><strong class="text-slate-200">Trazabilidad e Integridad:</strong> Kardex auditado mediante
-                    cadena de movimientos (<code
-                      class="font-mono text-xs text-slate-300">stockActual = Σ movimientos</code>), bloqueo
-                    transaccional y validación de proveedores.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
-                  <span><strong class="text-slate-200">IA Aplicada a Compras:</strong> Ingesta OCR de facturas con
-                    salida JSON estricta y reglas de validación para alimentar inventario sin digitación manual.</span>
-                </li>
-              </ul>
-            </div>
+            <h3 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Servicio Técnico — Gestión Integral de Órdenes de Trabajo
+            </h3>
 
-            <div class="mt-8 flex flex-wrap items-center gap-4">
-              <a href="./proyectos/ecosistema-pos/"
-                class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-500 transition-colors">
-                Ver Caso de Uso e información del proyecto
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
+            <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+              Plataforma web que digitaliza el ciclo completo de un taller o servicio técnico: ingreso de equipos, diagnóstico, presupuesto, reparación, facturación y cierre documental en un flujo único, auditable y accesible desde cualquier navegador.
+            </p>
+
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-400"></span>
+                <span><strong class="text-white">Trazabilidad 360°:</strong> historial de estados, eventos y responsables por cada OT.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-400"></span>
+                <span><strong class="text-white">Balanceo Automático:</strong> asignación de carga a técnicos activos mediante criterio FIFO.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-400"></span>
+                <span><strong class="text-white">Control Documental:</strong> órdenes de trabajo y facturas en PDF con correlativos automáticos.</span>
+              </li>
+            </ul>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="./proyectos/servicio-tecnico/"
+                 class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-500">
+                Ver caso de estudio
+                <span aria-hidden="true">→</span>
               </a>
-              <span class="font-mono text-xs text-slate-500">Kotlin · Node.js · React · PostgreSQL · Gemini API</span>
+              <span class="font-mono text-xs text-slate-400">
+                Blazor Server · .NET · SQL Server · PDF
+              </span>
             </div>
           </div>
 
-          <!-- Imagen Representativa del Producto -->
-          <div
-            class="border-t border-slate-800 bg-surface-950/90 p-6 md:p-8 lg:col-span-5 lg:border-l lg:border-t-0 flex items-center justify-center">
-            <img src="./assets/carousel/pos-tablet-zebra.webp"
-              alt="Estación POS en tablet con lector de código de barras Zebra"
-              class="w-full h-64 sm:h-80 lg:h-full max-h-[420px] object-cover rounded-xl border border-slate-800 shadow-xl"
-              loading="lazy" />
+          <div class="lg:col-span-5">
+            <div class="overflow-hidden rounded-xl border border-slate-700/70 bg-slate-900/80 shadow-2xl">
+              <img src="./assets/carousel/servicio-tecnico-card.webp"
+                   alt="Interfaz de la Plataforma de Gestión Integral de Servicio Técnico"
+                   loading="lazy"
+                   class="aspect-square w-full object-cover" />
+            </div>
           </div>
         </div>
       </article>
@@ -478,56 +468,66 @@
         </div>
       </article>
 
-      <!-- SLIDE 5: Servicio Técnico (Plataforma de Gestión Integral) -->
+      <!-- SLIDE 5: Ecosistema POS (Repo Privado) -->
       <article class="min-w-full snap-center overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/70">
-        <div class="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
-          <div class="space-y-5 lg:col-span-7">
-            <span class="inline-flex items-center rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 font-mono text-xs font-medium tracking-wider text-brand-400">
-              BLAZOR SERVER · .NET · SQL SERVER · RBAC
-            </span>
+        <div class="grid lg:grid-cols-12">
+          <!-- Moat -->
+          <div class="p-8 md:p-10 lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <div
+                class="inline-flex items-center gap-2 rounded-md bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 font-mono text-xs font-medium text-amber-400">
+                CASO DE ESTUDIO · ARQUITECTURA END-TO-END
+              </div>
+              <h3 class="mt-4 text-2xl font-bold text-white sm:text-3xl">
+                Ecosistema POS, Inventario y Trazabilidad Operativa
+              </h3>
+              <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                Plataforma integral para operación comercial, punto de venta y control de bodega: aplicación nativa
+                Android en terreno, panel web administrativo con trazabilidad inmutable de movimientos y automatización
+                documental con IA.
+              </p>
 
-            <h3 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Servicio Técnico — Gestión Integral de Órdenes de Trabajo
-            </h3>
+              <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
+                  <span><strong class="text-slate-200">Operación en Punto de Venta (Android):</strong> Toma rápida de
+                    pedidos con separación de precios Detalle/Mayorista, continuidad transaccional y blindaje de costos
+                    internos.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
+                  <span><strong class="text-slate-200">Trazabilidad e Integridad:</strong> Kardex auditado mediante
+                    cadena de movimientos (<code
+                      class="font-mono text-xs text-slate-300">stockActual = Σ movimientos</code>), bloqueo
+                    transaccional y validación de proveedores.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
+                  <span><strong class="text-slate-200">IA Aplicada a Compras:</strong> Ingesta OCR de facturas con
+                    salida JSON estricta y reglas de validación para alimentar inventario sin digitación manual.</span>
+                </li>
+              </ul>
+            </div>
 
-            <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
-              Plataforma web que digitaliza el ciclo completo de un taller o servicio técnico: ingreso de equipos, diagnóstico, presupuesto, reparación, facturación y cierre documental en un flujo único, auditable y accesible desde cualquier navegador.
-            </p>
-
-            <ul class="space-y-2.5 text-sm text-slate-300">
-              <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-400"></span>
-                <span><strong class="text-white">Trazabilidad 360°:</strong> historial de estados, eventos y responsables por cada OT.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-400"></span>
-                <span><strong class="text-white">Balanceo Automático:</strong> asignación de carga a técnicos activos mediante criterio FIFO.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-400"></span>
-                <span><strong class="text-white">Control Documental:</strong> órdenes de trabajo y facturas en PDF con correlativos automáticos.</span>
-              </li>
-            </ul>
-
-            <div class="flex flex-wrap items-center gap-4 pt-2">
-              <a href="./proyectos/servicio-tecnico/"
-                 class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-500">
-                Ver caso de estudio
-                <span aria-hidden="true">→</span>
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a href="./proyectos/ecosistema-pos/"
+                class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-500 transition-colors">
+                Ver Caso de Uso e información del proyecto
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
               </a>
-              <span class="font-mono text-xs text-slate-400">
-                Blazor Server · .NET · SQL Server · PDF
-              </span>
+              <span class="font-mono text-xs text-slate-500">Kotlin · Node.js · React · PostgreSQL · Gemini API</span>
             </div>
           </div>
 
-          <div class="lg:col-span-5">
-            <div class="overflow-hidden rounded-xl border border-slate-700/70 bg-slate-900/80 shadow-2xl">
-              <img src="./assets/carousel/servicio-tecnico-card.webp"
-                   alt="Interfaz de la Plataforma de Gestión Integral de Servicio Técnico"
-                   loading="lazy"
-                   class="aspect-square w-full object-cover" />
-            </div>
+          <!-- Imagen Representativa del Producto -->
+          <div
+            class="border-t border-slate-800 bg-surface-950/90 p-6 md:p-8 lg:col-span-5 lg:border-l lg:border-t-0 flex items-center justify-center">
+            <img src="./assets/carousel/pos-tablet-zebra.webp"
+              alt="Estación POS en tablet con lector de código de barras Zebra"
+              class="w-full h-64 sm:h-80 lg:h-full max-h-[420px] object-cover rounded-xl border border-slate-800 shadow-xl"
+              loading="lazy" />
           </div>
         </div>
       </article>
