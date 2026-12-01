@@ -40,6 +40,29 @@
       }
     }
   </script>
+  <style>
+    @keyframes hero-glow-breathe {
+      0%, 100% {
+        opacity: 0.75;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.06);
+      }
+    }
+
+    .hero-glow {
+      animation: hero-glow-breathe 10s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-glow {
+        animation: none !important;
+      }
+    }
+  </style>
 </head>
 
 <body class="bg-surface-900 text-slate-200 font-sans antialiased selection:bg-brand-500/30 selection:text-white">
@@ -86,12 +109,16 @@
   <!-- Hero -->
   <section class="relative overflow-hidden border-b border-slate-800/80 bg-surface-950 py-24 md:py-32">
     <div
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.12),transparent_55%)]">
+      class="hero-glow pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.14),transparent_55%)]">
     </div>
     <div class="relative mx-auto max-w-4xl px-6 text-center">
       <div
-        class="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-800 bg-surface-900/90 px-3.5 py-1.5 text-xs font-mono text-slate-400">
-        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+        class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-slate-800 bg-surface-900/90 px-3.5 py-1.5 text-xs font-mono text-slate-400">
+        <span class="relative flex h-2.5 w-2.5 items-center justify-center" aria-hidden="true">
+          <span
+            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75 motion-reduce:animate-none"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]"></span>
+        </span>
         Santiago, Chile · SAP &amp; Ingeniería de Productos IA
       </div>
 
@@ -122,7 +149,7 @@
   </section>
 
   <!-- Especialidades -->
-  <section id="especialidades" class="mx-auto max-w-6xl px-6 py-20">
+  <section id="especialidades" data-reveal class="mx-auto max-w-6xl px-6 py-20">
     <div class="mb-12 flex items-center gap-3">
       <span class="h-0.5 w-8 bg-brand-500"></span>
       <h2 class="text-2xl font-bold tracking-tight text-white">Especialidades</h2>
@@ -130,7 +157,7 @@
 
     <div class="grid gap-6 md:grid-cols-3">
       <article
-        class="rounded-xl border border-slate-800 bg-surface-800/60 p-7 hover:border-slate-700 transition-colors">
+        class="rounded-xl border border-slate-800 bg-surface-800/60 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:bg-surface-800/90 hover:shadow-lg hover:shadow-brand-500/5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
         <div
           class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brand-500/10 text-brand-400 border border-brand-500/20">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -147,7 +174,7 @@
       </article>
 
       <article
-        class="rounded-xl border border-slate-800 bg-surface-800/60 p-7 hover:border-slate-700 transition-colors">
+        class="rounded-xl border border-slate-800 bg-surface-800/60 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:bg-surface-800/90 hover:shadow-lg hover:shadow-brand-500/5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
         <div
           class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brand-500/10 text-brand-400 border border-brand-500/20">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -163,7 +190,7 @@
       </article>
 
       <article
-        class="rounded-xl border border-slate-800 bg-surface-800/60 p-7 hover:border-slate-700 transition-colors">
+        class="rounded-xl border border-slate-800 bg-surface-800/60 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:bg-surface-800/90 hover:shadow-lg hover:shadow-brand-500/5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
         <div
           class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brand-500/10 text-brand-400 border border-brand-500/20">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -181,7 +208,7 @@
   </section>
 
   <!-- Proyectos Destacados (Carrusel: Privados y Públicos) + Open Source -->
-  <section id="proyectos" class="mx-auto max-w-6xl px-6 py-20 border-t border-slate-800/60">
+  <section id="proyectos" data-reveal class="mx-auto max-w-6xl px-6 py-20 border-t border-slate-800/60">
     <div class="mb-12 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <span class="h-0.5 w-8 bg-brand-500"></span>
@@ -190,13 +217,13 @@
 
       <!-- Controles del Carrusel -->
       <div class="flex items-center gap-2">
-        <span id="carousel-counter" class="mr-2 font-mono text-xs text-slate-400">01 / 04</span>
+        <span id="carousel-counter" class="mr-2 font-mono text-xs text-slate-400">01 / 05</span>
         <button id="carousel-prev" type="button" aria-label="Proyecto anterior"
-          class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-surface-800/70 text-slate-300 transition-colors hover:border-brand-500 hover:text-white cursor-pointer">
+          class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-surface-800/70 text-slate-300 transition-all duration-200 hover:bg-brand-500/20 hover:border-brand-400 hover:text-white active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 cursor-pointer">
           ←
         </button>
         <button id="carousel-next" type="button" aria-label="Siguiente proyecto"
-          class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-surface-800/70 text-slate-300 transition-colors hover:border-brand-500 hover:text-white cursor-pointer">
+          class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-surface-800/70 text-slate-300 transition-all duration-200 hover:bg-brand-500/20 hover:border-brand-400 hover:text-white active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 cursor-pointer">
           →
         </button>
       </div>
@@ -450,6 +477,67 @@
           </div>
         </div>
       </article>
+
+      <!-- SLIDE 5: Servicio Técnico (Plataforma de Gestión Integral) -->
+      <article class="min-w-full snap-center overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/70">
+        <div class="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
+          <div class="space-y-5 lg:col-span-7">
+            <span class="inline-flex items-center rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 font-mono text-xs font-medium tracking-wider text-brand-400">
+              BLAZOR SERVER · .NET · SQL SERVER · RBAC
+            </span>
+
+            <h3 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Servicio Técnico — Gestión Integral de Órdenes de Trabajo
+            </h3>
+
+            <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+              Plataforma web que digitaliza el ciclo completo de un taller o servicio técnico: ingreso de equipos, diagnóstico, presupuesto, reparación, facturación y cierre documental en un flujo único, auditable y accesible desde cualquier navegador.
+            </p>
+
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-400"></span>
+                <span><strong class="text-white">Trazabilidad 360°:</strong> historial de estados, eventos y responsables por cada OT.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-400"></span>
+                <span><strong class="text-white">Balanceo Automático:</strong> asignación de carga a técnicos activos mediante criterio FIFO.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-400"></span>
+                <span><strong class="text-white">Control Documental:</strong> órdenes de trabajo y facturas en PDF con correlativos automáticos.</span>
+              </li>
+            </ul>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="./proyectos/servicio-tecnico/"
+                 class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-500">
+                Ver caso de estudio
+                <span aria-hidden="true">→</span>
+              </a>
+              <span class="font-mono text-xs text-slate-400">
+                Blazor Server · .NET · SQL Server · PDF
+              </span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="overflow-hidden rounded-xl border border-slate-700/70 bg-slate-900/80 shadow-2xl">
+              <img src="./assets/carousel/servicio-tecnico-card.webp"
+                   alt="Interfaz de la Plataforma de Gestión Integral de Servicio Técnico"
+                   loading="lazy"
+                   class="aspect-square w-full object-cover" />
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Barra de progreso del Carrusel -->
+    <div class="mt-4 h-0.5 w-full overflow-hidden rounded-full bg-slate-800/80" aria-hidden="true">
+      <div id="carousel-progress"
+        class="h-full bg-brand-500 transition-all duration-300 ease-out motion-reduce:transition-none"
+        style="width: 20%;"></div>
     </div>
 
     <!-- Indicadores (Dots) -->
@@ -462,56 +550,171 @@
         class="h-2 w-2 rounded-full bg-slate-700 hover:bg-slate-500 transition-all cursor-pointer"></button>
       <button type="button" data-index="3" aria-label="Ir al proyecto 4"
         class="h-2 w-2 rounded-full bg-slate-700 hover:bg-slate-500 transition-all cursor-pointer"></button>
+      <button type="button" data-index="4" aria-label="Ir al proyecto 5"
+        class="h-2 w-2 rounded-full bg-slate-700 hover:bg-slate-500 transition-all cursor-pointer"></button>
+    </div>
+  </section>
+
+  <!-- Franja de cifras -->
+  <!--
+  <section id="cifras" data-reveal aria-label="Trayectoria y alcance en cifras"
+    class="relative overflow-hidden mx-auto max-w-6xl px-6 py-16 sm:py-20 border-t border-slate-800/60">
+    <div aria-hidden="true"
+      class="pointer-events-none absolute inset-x-12 top-1/2 -z-10 h-32 -translate-y-1/2 rounded-full bg-brand-500/5 blur-3xl">
     </div>
 
-    <!-- Proyectos Open Source & Herramientas -->
-    <div class="mt-12 grid gap-6 md:grid-cols-2">
-      <article
-        class="flex flex-col justify-between rounded-xl border border-slate-800 bg-surface-800/40 p-7 hover:border-slate-700 transition-colors">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-800/70">
+      <article class="flex flex-col justify-between py-6 sm:px-6 lg:py-2 lg:px-8 first:sm:pl-0 last:lg:pr-0">
         <div>
-          <span class="font-mono text-xs font-medium uppercase tracking-wider text-brand-400">Herramienta CLI + GUI ·
-            SDD</span>
-          <h3 class="mt-2 text-xl font-bold text-white">Spec-Audit (BM25 &amp; Anclas)</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            Motor determinístico en Python para detectar duplicidad y solapamiento de especificaciones técnicas en
-            flujos
-            Spec-Driven Development, combinando BM25Okapi, ponderación IDF y extracción de anclas sin depender de LLMs.
+          <p class="text-4xl sm:text-5xl font-bold tracking-tight text-white tabular-nums">
+            <span class="sr-only">15 años</span>
+            <span aria-hidden="true" data-count-to="15" data-suffix=" años">15 años</span>
           </p>
+          <h3 class="mt-2.5 text-sm font-semibold text-brand-400">Desarrollo y consultoría</h3>
         </div>
-        <a href="https://github.com/linares-it/spec-audit" target="_blank" rel="noopener noreferrer"
-          class="mt-6 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-brand-400 hover:text-brand-300">
-          EXPLORAR REPOSITORIO <span>→</span>
-        </a>
+        <p class="mt-3 text-xs leading-relaxed text-slate-400">
+          Sistema propio en producción continua · 25 usuarios (10 simultáneos)
+        </p>
       </article>
 
-      <article
-        class="flex flex-col justify-between rounded-xl border border-slate-800 bg-surface-800/40 p-7 hover:border-slate-700 transition-colors">
+      <article class="flex flex-col justify-between py-6 sm:px-6 lg:py-2 lg:px-8">
         <div>
-          <span class="font-mono text-xs font-medium uppercase tracking-wider text-brand-400">Visión Artificial ·
-            PoC</span>
-          <h3 class="mt-2 text-xl font-bold text-white">Auditoría de Identidad</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            Prueba de concepto de validación biométrica facial en Python pensada para flujos de control de acceso y
-            verificación operativa.
+          <p class="text-4xl sm:text-5xl font-bold tracking-tight text-white tabular-nums">
+            <span class="sr-only">5 industrias</span>
+            <span aria-hidden="true" data-count-to="5" data-suffix=" industrias">5 industrias</span>
           </p>
+          <h3 class="mt-2.5 text-sm font-semibold text-brand-400">Dominios de negocio</h3>
         </div>
-        <a href="https://github.com/linares-it/auditoria-identidad-biometrica" target="_blank" rel="noopener noreferrer"
-          class="mt-6 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-brand-400 hover:text-brand-300">
-          EXPLORAR REPOSITORIO <span>→</span>
-        </a>
+        <p class="mt-3 text-xs leading-relaxed text-slate-400">
+          Educación superior, minería, retail, logística de contenedores y control horario
+        </p>
       </article>
+
+      <article class="flex flex-col justify-between py-6 sm:px-6 lg:py-2 lg:px-8">
+        <div>
+          <p class="text-4xl sm:text-5xl font-bold tracking-tight text-white tabular-nums">
+            <span class="sr-only">3 países</span>
+            <span aria-hidden="true" data-count-to="3" data-suffix=" países">3 países</span>
+          </p>
+          <h3 class="mt-2.5 text-sm font-semibold text-brand-400">Consultoría SAP regional</h3>
+        </div>
+        <p class="mt-3 text-xs leading-relaxed text-slate-400">
+          Proyectos y operación en Chile, Colombia y Argentina
+        </p>
+      </article>
+
+      <article class="flex flex-col justify-between py-6 sm:px-6 lg:py-2 lg:px-8 last:lg:pr-0">
+        <div>
+          <p class="text-4xl sm:text-5xl font-bold tracking-tight text-white tabular-nums">
+            <span class="sr-only">+40</span>
+            <span aria-hidden="true" data-count-to="40" data-prefix="+">+40</span>
+          </p>
+          <h3 class="mt-2.5 text-sm font-semibold text-brand-400">Insignias verificables</h3>
+        </div>
+        <p class="mt-3 text-xs leading-relaxed text-slate-400">
+          SAP, Cloud e IA ·
+          <a href="https://www.credly.com/users/linares-it/badges" target="_blank" rel="noopener noreferrer"
+            class="text-slate-300 underline decoration-slate-600 underline-offset-2 hover:text-brand-400 hover:decoration-brand-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 rounded-sm">Credly</a>
+          ·
+          <a href="https://learn.microsoft.com/es-mx/users/linares-it/" target="_blank" rel="noopener noreferrer"
+            class="text-slate-300 underline decoration-slate-600 underline-offset-2 hover:text-brand-400 hover:decoration-brand-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 rounded-sm">Microsoft Learn</a>
+          · Anthropic
+        </p>
+      </article>
+    </div>
+  </section>
+  -->
+  <!-- Galería "En acción" -->
+  <section id="en-accion" data-reveal class="mx-auto max-w-6xl px-6 py-20 border-t border-slate-800/60">
+    <div class="mb-12">
+      <div class="flex items-center gap-3">
+        <span class="h-0.5 w-8 bg-brand-500"></span>
+        <h2 class="text-2xl font-bold tracking-tight text-white">En acción</h2>
+      </div>
+      <p class="mt-2 pl-11 text-sm text-slate-400">Los sistemas en funcionamiento</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
+      <!-- Pieza 1 (Destacada): Punto de venta en terreno con lector Zebra -->
+      <a href="./proyectos/ecosistema-pos/"
+        class="group relative block h-64 overflow-hidden rounded-xl border border-slate-800 bg-surface-800/60 md:col-span-2 md:h-72 lg:col-span-2 lg:row-span-2 lg:h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+        <figure class="relative h-full w-full overflow-hidden">
+          <img src="./proyectos/ecosistema-pos/assets/01-hero-tablet-zebra.webp"
+            alt="Estación de punto de venta en terreno con tablet y lector de código de barras Zebra"
+            width="1376" height="768" decoding="async"
+            class="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none" />
+          <figcaption
+            class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1120]/90 via-[#0B1120]/30 to-transparent px-5 pb-4 pt-12">
+            <span class="block truncate text-sm font-medium text-white">
+              Punto de venta en terreno con lector Zebra
+            </span>
+          </figcaption>
+        </figure>
+      </a>
+
+      <!-- Pieza 2: Spec-Audit en escritorio -->
+      <a href="./proyectos/spec-audit/"
+        class="group relative block h-56 overflow-hidden rounded-xl border border-slate-800 bg-[#0B1120] lg:col-span-2 lg:h-[250px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+        <figure class="relative h-full w-full overflow-hidden bg-[#0B1120]">
+          <img src="./proyectos/spec-audit/assets/01-hero-gui.webp"
+            alt="Interfaz de escritorio de Spec-Audit ejecutando auditoría BM25 sobre especificaciones"
+            width="1376" height="768" loading="lazy" decoding="async"
+            class="h-full w-full object-contain bg-[#0B1120] p-2 transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none" />
+          <figcaption
+            class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1120]/90 via-[#0B1120]/30 to-transparent px-4 pb-3.5 pt-10">
+            <span class="block truncate text-xs sm:text-sm font-medium text-white">
+              Spec-Audit: auditoría BM25 en escritorio
+            </span>
+          </figcaption>
+        </figure>
+      </a>
+
+      <!-- Pieza 3: FaceAudit AI — Auditoría biométrica local -->
+      <a href="./proyectos/face-audit/"
+        class="group relative block h-56 overflow-hidden rounded-xl border border-slate-800 bg-[#0B1120] lg:col-span-1 lg:h-[250px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+        <figure class="relative h-full w-full overflow-hidden bg-[#0B1120]">
+          <img src="./proyectos/face-audit/assets/escena-01-problema.webp"
+            alt="Primera escena de FaceAudit AI: auditoría biométrica local con DeepFace"
+            width="1376" height="768" loading="lazy" decoding="async"
+            class="h-full w-full object-contain bg-[#0B1120] p-2 transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none" />
+          <figcaption
+            class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1120]/90 via-[#0B1120]/30 to-transparent px-4 pb-3.5 pt-10">
+            <span class="block truncate text-xs font-medium text-white">
+              FaceAudit AI — Auditoría biométrica local
+            </span>
+          </figcaption>
+        </figure>
+      </a>
+
+      <!-- Pieza 4: Suite SAP ABAP MT940 — Carga masiva FI -->
+      <a href="./proyectos/sap-abap-mt940/"
+        class="group relative block h-56 overflow-hidden rounded-xl border border-slate-800 bg-[#0B1120] md:col-span-2 lg:col-span-1 lg:h-[250px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+        <figure class="relative h-full w-full overflow-hidden bg-[#0B1120]">
+          <img src="./proyectos/sap-abap-mt940/assets/hero-mt940.webp"
+            alt="Interfaz SAP ECC de la suite de carga masiva de cartolas bancarias MT940"
+            width="1376" height="768" loading="lazy" decoding="async"
+            class="h-full w-full object-contain bg-[#0B1120] p-2 transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none" />
+          <figcaption
+            class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1120]/90 via-[#0B1120]/30 to-transparent px-4 pb-3.5 pt-10">
+            <span class="block truncate text-xs font-medium text-white">
+              Suite SAP ABAP MT940 — Carga masiva FI
+            </span>
+          </figcaption>
+        </figure>
+      </a>
     </div>
   </section>
 
   <!-- Stack Tecnológico -->
-  <section id="stack" class="mx-auto max-w-6xl px-6 py-20 border-t border-slate-800/60">
+  <section id="stack" data-reveal class="mx-auto max-w-6xl px-6 py-20 border-t border-slate-800/60">
     <div class="mb-12 flex items-center gap-3">
       <span class="h-0.5 w-8 bg-brand-500"></span>
       <h2 class="text-2xl font-bold tracking-tight text-white">Stack Tecnológico</h2>
     </div>
 
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="rounded-xl border border-slate-800 bg-surface-800/50 p-6">
+      <div
+        class="rounded-xl border border-slate-800 bg-surface-800/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:bg-surface-800/90 hover:shadow-lg hover:shadow-brand-500/5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
         <div
           class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500/10 text-brand-400 border border-brand-500/20">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -525,7 +728,8 @@
         </p>
       </div>
 
-      <div class="rounded-xl border border-slate-800 bg-surface-800/50 p-6">
+      <div
+        class="rounded-xl border border-slate-800 bg-surface-800/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:bg-surface-800/90 hover:shadow-lg hover:shadow-brand-500/5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
         <div
           class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500/10 text-brand-400 border border-brand-500/20">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -539,7 +743,8 @@
         </p>
       </div>
 
-      <div class="rounded-xl border border-slate-800 bg-surface-800/50 p-6">
+      <div
+        class="rounded-xl border border-slate-800 bg-surface-800/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:bg-surface-800/90 hover:shadow-lg hover:shadow-brand-500/5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
         <div
           class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500/10 text-brand-400 border border-brand-500/20">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -553,7 +758,8 @@
         </p>
       </div>
 
-      <div class="rounded-xl border border-slate-800 bg-surface-800/50 p-6">
+      <div
+        class="rounded-xl border border-slate-800 bg-surface-800/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:bg-surface-800/90 hover:shadow-lg hover:shadow-brand-500/5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
         <div
           class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500/10 text-brand-400 border border-brand-500/20">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -593,7 +799,7 @@
   </section>
 
   <!-- Contacto -->
-  <section id="contacto" class="mx-auto max-w-6xl px-6 py-20 border-t border-slate-800/60">
+  <section id="contacto" data-reveal class="mx-auto max-w-6xl px-6 py-20 border-t border-slate-800/60">
     <div class="mb-12 flex items-center gap-3">
       <span class="h-0.5 w-8 bg-brand-500"></span>
       <h2 class="text-2xl font-bold tracking-tight text-white">Contacto</h2>
@@ -637,7 +843,7 @@
         <form action="https://api.web3forms.com/submit" method="POST"
           class="rounded-xl border border-slate-800 bg-surface-800/50 p-6 sm:p-8 space-y-5">
           <!-- Reemplaza el value con tu access_key de Web3Forms -->
-          <input type="hidden" name="access_key" value="TU_WEB3FORMS_ACCESS_KEY" />
+          <input type="hidden" name="access_key" value="6d4209bf-aebe-4a6a-8936-41f51c8616ad" />
           <input type="hidden" name="subject" value="Nuevo mensaje desde linares-it.github.io" />
 
           <div class="grid gap-5 sm:grid-cols-2">
@@ -686,12 +892,16 @@
     const prevBtn = document.getElementById("carousel-prev");
     const nextBtn = document.getElementById("carousel-next");
     const counter = document.getElementById("carousel-counter");
+    const progressBar = document.getElementById("carousel-progress");
     const dots = document.querySelectorAll("#carousel-dots button");
     const totalSlides = dots.length;
     let currentIndex = 0;
 
     function updateIndicators(index) {
       counter.textContent = `0${index + 1} / 0${totalSlides}`;
+      if (progressBar) {
+        progressBar.style.width = `${((index + 1) / totalSlides) * 100}%`;
+      }
       dots.forEach((dot, i) => {
         dot.classList.toggle("w-6", i === index);
         dot.classList.toggle("bg-brand-500", i === index);
@@ -730,6 +940,82 @@
         updateIndicators(currentIndex);
       }
     });
+  </script>
+
+  <!-- Script de animación count-up accesible para la franja de cifras -->
+  <script>
+    (() => {
+      const metricsSection = document.getElementById("cifras");
+      const counters = document.querySelectorAll("[data-count-to]");
+      if (!metricsSection || !counters.length) return;
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
+
+      function animateCounter(el, duration = 900) {
+        const target = Number(el.dataset.countTo);
+        if (!Number.isFinite(target)) return;
+        const prefix = el.dataset.prefix || "";
+        const suffix = el.dataset.suffix || "";
+        const start = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = Math.round(target * eased);
+          el.textContent = `${prefix}${value}${suffix}`;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = `${prefix}${target}${suffix}`;
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            observer.unobserve(entry.target);
+            counters.forEach((el) => animateCounter(el));
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      observer.observe(metricsSection);
+    })();
+  </script>
+
+  <!-- Script ligero de Scroll Reveal para secciones principales -->
+  <script>
+    (() => {
+      const revealSections = document.querySelectorAll("[data-reveal]");
+      if (!revealSections.length) return;
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
+
+      revealSections.forEach((section) => {
+        section.classList.add("opacity-0", "translate-y-4", "transition-all", "duration-700", "ease-out");
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.remove("opacity-0", "translate-y-4");
+            entry.target.classList.add("opacity-100", "translate-y-0");
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.08 }
+      );
+
+      revealSections.forEach((section) => revealObserver.observe(section));
+    })();
   </script>
 
 </body>
