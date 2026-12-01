@@ -1,10 +1,13 @@
-# https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Allow: /
 
-# Evitar indexar archivos técnicos
-Disallow: /_config.yml
-Disallow: /CNAME
+User-agent: Bingbot
+Allow: /
 
-# Ubicación del Sitemap
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://linares-it.github.io/sitemap.xml

@@ -1,0 +1,20 @@
+# Eduardo Linares Peñailillo (Linares-IT)
+
+> Senior SAP ABAP Technical Consultant, Software Architect & AI Solutions Engineer based in Santiago, Chile. Enterprise consulting experience across Chile, Colombia, and Argentina.
+
+## Core Specialties
+- **SAP ECC & S/4HANA:** ABAP OO, ABAP RAP, SAP BTP, CAP, Fiori Elements, OData, BAdIs, Enhancements, FI Bank Statement Automation (MT940).
+- **AI & Agentic Systems:** Python, RAG, Model Context Protocol (MCP), local LLM workflows, Spec-Driven Development (SDD).
+- **Full-Stack & Mobile:** Kotlin (Jetpack Compose), React, Node.js, PostgreSQL, C#/.NET (Blazor), Docker.
+
+## Portfolio Projects
+- [Ecosistema POS, Inventario y Trazabilidad Operativa](https://linares-it.github.io/proyectos/ecosistema-pos/): Native Android POS, web admin dashboard, and AI invoice OCR for retail operations.
+- [Servicio Técnico — Gestión Integral de Órdenes de Trabajo](https://linares-it.github.io/proyectos/servicio-tecnico/): Work order lifecycle management, FIFO queue, technician workload tracking, and PDF reporting.
+- [Spec-Audit](https://linares-it.github.io/proyectos/spec-audit/): Deterministic local Python monorepo (BM25Okapi) to detect duplicate .spec.md requirements with zero LLM token cost.
+- [FaceAudit AI](https://linares-it.github.io/proyectos/face-audit/): Local-first biometric identity auditing tool using DeepFace (Facenet512/RetinaFace) and Flet Material 3.
+- [SAP ABAP MT940](https://linares-it.github.io/proyectos/sap-abap-mt940/): Automated financial bank statement processing suite for SAP ECC FI.
+
+## Official Profiles
+- Website: https://linares-it.github.io/
+- GitHub: https://github.com/linares-it
+- LinkedIn: https://www.linkedin.com/in/eduardo-linares-sap-ai
