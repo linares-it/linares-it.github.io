@@ -12,8 +12,15 @@
   <meta property="og:description"
     content="Herramienta 100 % local en Python para auditar por lotes si los avatares o imágenes generadas por IA preservan la identidad facial frente a fotografías reales usando DeepFace y distancia coseno." />
   <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Linares IT" />
+  <meta property="og:locale" content="es_CL" />
   <meta property="og:url" content="https://linares-it.github.io/proyectos/face-audit/" />
   <meta property="og:image" content="https://linares-it.github.io/proyectos/face-audit/assets/hero-face-audit.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FaceAudit AI | Auditoría Biométrica Facial Local · Linares.IT" />
+  <meta name="twitter:description"
+    content="Herramienta 100 % local en Python para auditar por lotes si los avatares o imágenes generadas por IA preservan la identidad facial frente a fotografías reales usando DeepFace y distancia coseno." />
+  <meta name="twitter:image" content="https://linares-it.github.io/proyectos/face-audit/assets/hero-face-audit.webp" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -287,7 +294,9 @@
         <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
           <li class="flex items-start gap-2.5">
             <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
-            <span>Tres niveles claros de veredicto: <strong class="text-slate-200">Preservada</strong> (<code
+            <span>Tres niveles claros de veredicto (umbrales de referencia calibrados para el modelo base <code
+                class="font-mono text-xs text-slate-300">Facenet512</code>): <strong
+                class="text-slate-200">Preservada</strong> (<code
                 class="font-mono text-xs text-slate-300">&lt; 0.40</code>), <strong
                 class="text-slate-200">Parcial</strong> (<code
                 class="font-mono text-xs text-slate-300">0.40–0.59</code>) y <strong class="text-slate-200">Débil / Sin
@@ -354,7 +363,7 @@
       <div class="scroll-text order-1 lg:order-2 lg:col-span-5">
         <span class="font-mono text-xs font-medium text-brand-400">04 // ENTREGABLES Y DISTRIBUCIÓN PORTÁTIL</span>
         <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
-          Informes estructurados y empaquetado listo para producción
+          Informes estructurados y empaquetado como ejecutable local (v0.1.0) con pruebas automatizadas
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
           Cada auditoría genera evidencia trazable en múltiples formatos: libro Excel formateado (<code
@@ -402,22 +411,27 @@
         / mypy</span>
     </div>
 
-    <div class="mt-12 rounded-2xl border border-slate-800 bg-surface-800/60 p-8 sm:p-10 backdrop-blur-sm">
+    <div class="mt-10 rounded-xl border border-slate-800/80 bg-surface-800/40 px-5 py-4 text-left backdrop-blur-sm">
+      <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">
+        <strong class="font-semibold text-white">Alcance y uso responsable:</strong> FaceAudit opera 100 % en local sin enviar imágenes a servidores externos ni almacenar bases de datos biométricas. Está diseñado para auditar consistencia visual en activos gráficos, personajes o retratos propios y debidamente autorizados.
+      </p>
+    </div>
+
+    <div class="mt-8 rounded-2xl border border-slate-800 bg-surface-800/60 p-8 sm:p-10 backdrop-blur-sm">
       <h2 class="text-xl font-bold text-white sm:text-2xl">
-        Audita la consistencia biométrica de tus lotes IA de forma 100 % local
+        ¿Conversemos?
       </h2>
       <p class="mx-auto mt-3 max-w-xl text-sm text-slate-400">
-        Explora el código fuente, la arquitectura desacoplada en <code
-          class="font-mono text-xs text-slate-300">src/</code> y la documentación técnica en GitHub.
+        Contáctame por LinkedIn o revisa el resto de mis desarrollos en GitHub.
       </p>
       <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
-        <a href="https://github.com/linares-it/face-audit" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.linkedin.com/in/linares-it" target="_blank" rel="noopener noreferrer"
           class="rounded-lg bg-brand-600 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-500 transition-colors">
-          Explorar Repositorio en GitHub ↗
+          LinkedIn ↗
         </a>
-        <a href="../../#proyectos"
+        <a href="https://github.com/linares-it" target="_blank" rel="noopener noreferrer"
           class="rounded-lg border border-slate-700 bg-surface-900 px-6 py-3 text-sm font-semibold text-slate-300 hover:border-slate-500 hover:text-white transition-colors">
-          Volver al Portafolio
+          GitHub ↗
         </a>
       </div>
     </div>

@@ -12,8 +12,15 @@
   <meta property="og:description"
     content="Motor determinístico en Python (BM25Okapi + IDF + anclas técnicas) con CLI y GUI de escritorio en Flet 1.x para auditar especificaciones en flujos Spec-Driven Development." />
   <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Linares IT" />
+  <meta property="og:locale" content="es_CL" />
   <meta property="og:url" content="https://linares-it.github.io/proyectos/spec-audit/" />
   <meta property="og:image" content="https://linares-it.github.io/proyectos/spec-audit/assets/01-hero-gui.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Spec-Audit v0.2.0 | Auditoría Determinística de Specs · Linares.IT" />
+  <meta name="twitter:description"
+    content="Motor determinístico en Python (BM25Okapi + IDF + anclas técnicas) con CLI y GUI de escritorio en Flet 1.x para auditar especificaciones en flujos Spec-Driven Development." />
+  <meta name="twitter:image" content="https://linares-it.github.io/proyectos/spec-audit/assets/01-hero-gui.webp" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -134,7 +141,7 @@
 
   <!-- Fondo atmosférico fijo (arquitectura técnica / código difuminado) -->
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <img src="./assets/bg-spec-audit.webp" alt="" aria-hidden="true"
+    <img src="./assets/01-hero-gui.webp" alt="" aria-hidden="true"
       class="h-full w-full object-cover opacity-15 blur-sm scale-105" />
     <div class="absolute inset-0 bg-gradient-to-b from-surface-950/90 via-surface-900/92 to-surface-950"></div>
   </div>
@@ -174,7 +181,7 @@
 
     <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
       Detecta requerimientos duplicados o parcialmente cubiertos en repositorios de especificaciones antes de escribir
-      código. Cero consumo de tokens, resultados 100% reproducibles y ejecutable portátil para Windows.
+      código. Cero consumo de tokens, resultados deterministas y reproducibles, y ejecutable portátil para Windows.
     </p>
 
     <!-- CTAs principales -->
@@ -280,7 +287,8 @@
           </li>
           <li class="flex items-start gap-2.5">
             <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
-            <span>Ejecución en segundos, 100% local y con trazabilidad exacta de los archivos coincidentes.</span>
+            <span>Ejecución local inmediata sin latencia de red ni llamadas a APIs externas, con resultados deterministas
+              y reproducibles y trazabilidad exacta de los archivos coincidentes.</span>
           </li>
         </ul>
       </div>
@@ -370,21 +378,27 @@
       <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">uv</span>
     </div>
 
-    <div class="mt-12 rounded-2xl border border-slate-800 bg-surface-800/60 p-8 sm:p-10 backdrop-blur-sm">
+    <div class="mt-10 rounded-xl border border-slate-800/80 bg-surface-800/40 px-5 py-4 text-left backdrop-blur-sm">
+      <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">
+        <strong class="font-semibold text-white">Enfoque y alcance:</strong> Spec-Audit prioriza análisis léxico y anclas técnicas en lugar de IA generativa. Por diseño, no evalúa paráfrasis con vocabulario distinto; a cambio, garantiza resultados deterministas, cero costo en tokens y ejecución completamente offline sobre repositorios locales.
+      </p>
+    </div>
+
+    <div class="mt-8 rounded-2xl border border-slate-800 bg-surface-800/60 p-8 sm:p-10 backdrop-blur-sm">
       <h2 class="text-xl font-bold text-white sm:text-2xl">
-        Pruébalo hoy en tus repositorios de especificaciones
+        ¿Conversemos?
       </h2>
       <p class="mx-auto mt-3 max-w-xl text-sm text-slate-400">
-        Descarga el ejecutable portátil para Windows o explora el código fuente y la arquitectura Monorepo en GitHub.
+        Contáctame por LinkedIn o revisa el resto de mis desarrollos en GitHub.
       </p>
       <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
-        <a href="https://github.com/linares-it/spec-audit/releases/latest" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.linkedin.com/in/linares-it" target="_blank" rel="noopener noreferrer"
           class="rounded-lg bg-brand-600 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-500 transition-colors">
-          Descargar Release v0.2.0 ↓
+          LinkedIn ↗
         </a>
-        <a href="https://github.com/linares-it/spec-audit" target="_blank" rel="noopener noreferrer"
+        <a href="https://github.com/linares-it" target="_blank" rel="noopener noreferrer"
           class="rounded-lg border border-slate-700 bg-surface-900 px-6 py-3 text-sm font-semibold text-slate-300 hover:border-slate-500 hover:text-white transition-colors">
-          Explorar Repositorio ↗
+          GitHub ↗
         </a>
       </div>
     </div>
