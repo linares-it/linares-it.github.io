@@ -8,11 +8,11 @@
 - **Full-Stack & Mobile:** Kotlin (Jetpack Compose), React, Node.js, PostgreSQL, C#/.NET (Blazor), Docker.
 
 ## Portfolio Projects
-- [Ecosistema POS, Inventario y Trazabilidad Operativa](https://linares-it.github.io/proyectos/ecosistema-pos/): Native Android POS, web admin dashboard, and AI invoice OCR for retail operations.
-- [Servicio Técnico — Gestión Integral de Órdenes de Trabajo](https://linares-it.github.io/proyectos/servicio-tecnico/): Work order lifecycle management, FIFO queue, technician workload tracking, and PDF reporting.
-- [Spec-Audit](https://linares-it.github.io/proyectos/spec-audit/): Deterministic local Python monorepo (BM25Okapi) to detect duplicate .spec.md requirements with zero LLM token cost.
-- [FaceAudit AI](https://linares-it.github.io/proyectos/face-audit/): Local-first biometric identity auditing tool using DeepFace (Facenet512/RetinaFace) and Flet Material 3.
-- [SAP ABAP MT940](https://linares-it.github.io/proyectos/sap-abap-mt940/): Automated financial bank statement processing suite for SAP ECC FI.
+- [Ecosistema POS, Inventario y Trazabilidad Operativa](https://linares-it.github.io/proyectos/ecosistema-pos/): Operational pilot (marcha blanca, private repo) for commercial sales and configurable catalog control: offline-first Android POS with duplicate-free sync, movement-history inventory, purchases, stock counts, margin calculation, AI invoice OCR, and centralized control panel.
+- [Servicio Técnico — Gestión Integral de Órdenes de Trabajo](https://linares-it.github.io/proyectos/servicio-tecnico/): Internal production web system (Blazor Server, Microsoft Fluent UI Blazor, EF Core, SQL Server) for work order lifecycle management, FIFO queue, technician workload tracking, and internal billing/work-order PDF reporting.
+- [Spec-Audit](https://linares-it.github.io/proyectos/spec-audit/): Deterministic Python monorepo using lexical analysis (BM25Okapi + IDF) and technical anchors to audit .spec.md requirements with zero LLM token cost, immediate local execution without network latency, and 100% offline execution.
+- [FaceAudit AI](https://linares-it.github.io/proyectos/face-audit/): 100% local Python tool (local executable v0.1.0 with automated tests) to audit visual consistency on own or authorized graphic assets, characters, and portraits using DeepFace (Facenet512 base model) and Flet Material 3, with no external data transfer or biometric database storage.
+- [SAP ABAP MT940](https://linares-it.github.io/proyectos/sap-abap-mt940/): Automated financial bank statement processing suite for SAP ECC FI using ABAP OO Adapter/Wrapper orchestration over FF_5.
 
 ## Official Profiles
 - Website: https://linares-it.github.io/
