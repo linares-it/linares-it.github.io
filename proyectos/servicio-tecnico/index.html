@@ -4,29 +4,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Servicio Técnico — Gestión Integral de Órdenes de Trabajo | Linares.IT</title>
+  <title>Servicio Técnico — Gestión Integral de Órdenes de Trabajo | Linares-it</title>
   <meta name="description"
-    content="Caso de estudio: sistema operativo interno en producción desarrollado a medida con Blazor Server, Microsoft Fluent UI Blazor, EF Core y SQL Server para gestionar órdenes de trabajo, balanceo FIFO, RBAC por página y documentos de cobro interno en PDF." />
+    content="Caso de estudio: aplicación web de gestión desarrollada a medida desarrollado a medida con Blazor Server, Microsoft Fluent UI Blazor, EF Core y SQL Server para gestionar órdenes de trabajo, balanceo FIFO, RBAC por página y documentos de cobro interno en PDF." />
   <link rel="canonical" href="https://linares-it.github.io/proyectos/servicio-tecnico/" />
-  <meta property="og:title" content="Servicio Técnico — Gestión Integral de Órdenes de Trabajo | Linares.IT" />
+  <meta property="og:title" content="Servicio Técnico — Gestión Integral de Órdenes de Trabajo | Linares-it" />
   <meta property="og:description"
-    content="Caso de estudio: sistema operativo interno en producción desarrollado a medida con Blazor Server, Microsoft Fluent UI Blazor, EF Core y SQL Server para gestionar órdenes de trabajo, balanceo FIFO, RBAC por página y documentos de cobro interno en PDF." />
+    content="Caso de estudio: aplicación web de gestión desarrollada a medida desarrollado a medida con Blazor Server, Microsoft Fluent UI Blazor, EF Core y SQL Server para gestionar órdenes de trabajo, balanceo FIFO, RBAC por página y documentos de cobro interno en PDF." />
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Linares IT" />
+  <meta property="og:site_name" content="Linares-it" />
   <meta property="og:locale" content="es_CL" />
   <meta property="og:url" content="https://linares-it.github.io/proyectos/servicio-tecnico/" />
   <meta property="og:image" content="https://linares-it.github.io/proyectos/servicio-tecnico/assets/hero-servicio-tecnico.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Servicio Técnico — Gestión Integral de Órdenes de Trabajo | Linares.IT" />
+  <meta name="twitter:title" content="Servicio Técnico — Gestión Integral de Órdenes de Trabajo | Linares-it" />
   <meta name="twitter:description"
-    content="Caso de estudio: sistema operativo interno en producción desarrollado a medida con Blazor Server, Microsoft Fluent UI Blazor, EF Core y SQL Server para gestionar órdenes de trabajo, balanceo FIFO, RBAC por página y documentos de cobro interno en PDF." />
+    content="Caso de estudio: aplicación web de gestión desarrollada a medida desarrollado a medida con Blazor Server, Microsoft Fluent UI Blazor, EF Core y SQL Server para gestionar órdenes de trabajo, balanceo FIFO, RBAC por página y documentos de cobro interno en PDF." />
   <meta name="twitter:image" content="https://linares-it.github.io/proyectos/servicio-tecnico/assets/hero-servicio-tecnico.webp" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     "name": "Servicio Técnico — Gestión Integral de Órdenes de Trabajo",
-    "description": "Caso de estudio: sistema operativo interno en producción desarrollado a medida con Blazor Server, Microsoft Fluent UI Blazor, EF Core y SQL Server para gestionar órdenes de trabajo, balanceo FIFO, RBAC por página y documentos de cobro interno en PDF.",
+    "description": "Caso de estudio: aplicación web de gestión desarrollada a medida desarrollado a medida con Blazor Server, Microsoft Fluent UI Blazor, EF Core y SQL Server para gestionar órdenes de trabajo, balanceo FIFO, RBAC por página y documentos de cobro interno en PDF.",
     "url": "https://linares-it.github.io/proyectos/servicio-tecnico/",
     "author": {
       "@type": "Person",
@@ -35,6 +35,10 @@
     }
   }
   </script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -138,11 +142,11 @@
 <body
   class="relative bg-surface-900 text-slate-200 font-sans antialiased selection:bg-brand-500/30 selection:text-white">
 
-  <!-- Fondo atmosférico fijo -->
+  <!-- Fondo atmosférico fijo (gradiente CSS + slot listo para futuro fondo fotográfico) -->
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <img src="./assets/hero-servicio-tecnico.webp" alt="" aria-hidden="true"
-      class="h-full w-full object-cover opacity-15 blur-sm scale-105" />
+    <!-- <img src="./assets/bg-servicio-tecnico.webp" alt="" aria-hidden="true" class="h-full w-full object-cover opacity-15 blur-sm scale-105" /> -->
     <div class="absolute inset-0 bg-gradient-to-b from-surface-950/90 via-surface-900/92 to-surface-950"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.12),transparent_60%)]"></div>
   </div>
 
   <!-- Navegación superior + barra de progreso -->
@@ -160,7 +164,7 @@
           EL
         </span>
         <span class="hidden sm:inline text-xs font-semibold tracking-wider text-slate-300">
-          LINARES<span class="text-brand-400">.IT</span>
+          LINARES<span class="text-brand-400">-IT</span>
         </span>
       </a>
     </div>
@@ -172,7 +176,7 @@
   <section class="mx-auto max-w-5xl px-6 pt-16 pb-20 text-center md:pt-24">
     <div
       class="inline-flex items-center gap-2 rounded-md border border-brand-500/20 bg-brand-500/10 px-3 py-1 font-mono text-xs font-medium text-brand-400">
-      SISTEMA INTERNO EN PRODUCCIÓN · BLAZOR SERVER · FLUENT UI · EF CORE · SQL SERVER
+      SISTEMA DE GESTIÓN · BLAZOR SERVER · FLUENT UI · EF CORE · SQL SERVER
     </div>
 
     <h1 class="mt-5 text-3xl font-bold tracking-tight text-white sm:text-5xl">
@@ -180,10 +184,9 @@
     </h1>
 
     <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-      Sistema operativo interno en producción, desarrollado a medida en ejercicio profesional independiente
-      (arquitectura e implementación end-to-end). Centraliza el ciclo de un taller o servicio técnico: ingreso de
-      equipos, diagnóstico, presupuesto, reparación, emisión de documento de cobro interno con correlativo y cierre
-      documental auditable.
+      Aplicación web de gestión desarrollada a medida (arquitectura e implementación end-to-end). Centraliza el ciclo de
+      un taller o servicio técnico: ingreso de equipos, diagnóstico, presupuesto, reparación, emisión de documento de
+      cobro interno con correlativo y cierre documental auditable.
     </p>
 
     <!-- Tags técnicos -->
@@ -232,10 +235,9 @@
           Del caos de planillas a un flujo único y trazable
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          Los servicios técnicos tradicionales operan con información fragmentada entre planillas locales, papel y
-          mensajería informal, generando órdenes detenidas, demoras en la emisión del documento de cobro interno y
-          pérdida de historial ante reclamos. El sistema centraliza clientes, equipos, marcas y atenciones en una sola
-          base de datos web sin instalación por puesto.
+          Operar con planillas locales, papel y mensajería informal provoca órdenes detenidas, demoras en el cobro
+          interno y pérdida de historial. La plataforma centraliza clientes, equipos, marcas y atenciones en una base
+          web sin instalación.
         </p>
         <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
           <li class="flex items-start gap-2.5">
@@ -274,10 +276,9 @@
           Workflow controlado de OT con balanceo de carga FIFO
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          Cada Orden de Trabajo recorre un ciclo de estados validado (<strong class="text-white">Abierta → Diagnosticada →
-            Presupuestada → Reparada → Cerrada</strong>, con cancelación auditable). El motor distribuye automáticamente
-          las órdenes entre técnicos activos según menor carga y antigüedad (FIFO), permitiendo al Jefe de Servicio
-          reasignar con motivo registrado.
+          Cada OT sigue un ciclo validado (<strong class="text-white">Abierta → Diagnosticada → Presupuestada →
+            Reparada → Cerrada</strong>, o cancelación auditable). El motor asigna carga entre técnicos activos por
+          FIFO, permitiendo al Jefe de Servicio reasignar con motivo.
         </p>
         <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
           <li class="flex items-start gap-2.5">
@@ -300,11 +301,9 @@
           Navegación dinámica y permisos granulares por rol y página
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          Construida sobre Blazor Server y Microsoft Fluent UI Blazor con control de acceso basado en roles
-          (<em>Técnico, Administrativo, Datos Maestros, Jefe de Servicio y Sistema</em>), cada perfil visualiza
-          únicamente los módulos y monitores que le corresponden. Incorpora contraseñas con hash, recuperación por token
-          temporal, historial de auditoría y capa de persistencia con Entity Framework Core (EF Core) desacoplada del
-          motor relacional.
+          Construida en Blazor Server y Microsoft Fluent UI con RBAC por rol (<em>Técnico, Administrativo, Datos
+            Maestros, Jefe de Servicio y Sistema</em>). Incluye contraseñas con hash, recuperación por token temporal,
+          auditoría y persistencia con EF Core desacoplada.
         </p>
         <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
           <li class="flex items-start gap-2.5">
@@ -343,10 +342,9 @@
           Documento de cobro interno, PDF y analítica operativa
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          Desde un presupuesto aprobado se emite el documento de cobro interno con correlativo (de uso operativo
-          interno, no DTE) con múltiples servicios y descarga directa en PDF tanto de la orden de trabajo como del
-          documento de cobro. El dashboard y las estadísticas mensuales convierten la operación diaria en indicadores
-          para la toma de decisiones.
+          Desde un presupuesto aprobado se emite el documento de cobro interno con correlativo (no DTE) con múltiples
+          servicios, descargando en PDF tanto la OT como el cobro. El dashboard transforma la operación diaria en
+          indicadores.
         </p>
         <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
           <li class="flex items-start gap-2.5">
@@ -382,7 +380,7 @@
         <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
           <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Arquitectura</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-300">
-            Sistema operativo interno en producción (Blazor Server y Microsoft Fluent UI Blazor), con navegación dinámica
+            Aplicación web de gestión desarrollada a medida (Blazor Server y Microsoft Fluent UI Blazor), con navegación dinámica
             por rol y desarrollo end-to-end a medida.
           </p>
         </div>
@@ -440,11 +438,11 @@
         </span>
       </a>
 
-      <a href="../ecosistema-pos/"
+      <a href="../spec-audit/"
         class="group flex flex-col items-start sm:items-end rounded-xl border border-slate-800 bg-surface-800/40 p-5 hover:border-brand-500/60 transition-colors text-left sm:text-right">
-        <span class="font-mono text-xs text-amber-400">SIGUIENTE PROYECTO →</span>
+        <span class="font-mono text-xs text-emerald-400">SIGUIENTE PROYECTO →</span>
         <span class="mt-1 text-sm font-semibold text-slate-200 group-hover:text-white">
-          Ecosistema POS, Inventario y Trazabilidad
+          Spec-Audit — Auditoría Determinística de Specs
         </span>
       </a>
     </div>
@@ -454,7 +452,7 @@
   <footer class="border-t border-slate-800/80 bg-surface-950/90 py-8">
     <div
       class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-slate-500 sm:flex-row">
-      <div class="font-mono font-semibold text-slate-300">LINARES<span class="text-brand-400">.IT</span></div>
+      <div class="font-mono font-semibold text-slate-300">LINARES<span class="text-brand-400">-IT</span></div>
       <div>© 2026 Eduardo Linares Peñailillo · Santiago, Chile</div>
     </div>
   </footer>
