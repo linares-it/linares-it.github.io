@@ -4,20 +4,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FaceAudit AI | Auditoría Biométrica Facial Local · Linares.IT</title>
+  <title>FaceAudit AI | Auditoría Biométrica Facial Local | Linares-it</title>
   <meta name="description"
     content="Herramienta 100 % local en Python para auditar por lotes si los avatares o imágenes generadas por IA preservan la identidad facial frente a fotografías reales usando DeepFace y distancia coseno." />
   <link rel="canonical" href="https://linares-it.github.io/proyectos/face-audit/" />
-  <meta property="og:title" content="FaceAudit AI | Auditoría Biométrica Facial Local · Linares.IT" />
+  <meta property="og:title" content="FaceAudit AI | Auditoría Biométrica Facial Local | Linares-it" />
   <meta property="og:description"
     content="Herramienta 100 % local en Python para auditar por lotes si los avatares o imágenes generadas por IA preservan la identidad facial frente a fotografías reales usando DeepFace y distancia coseno." />
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Linares IT" />
+  <meta property="og:site_name" content="Linares-it" />
   <meta property="og:locale" content="es_CL" />
   <meta property="og:url" content="https://linares-it.github.io/proyectos/face-audit/" />
   <meta property="og:image" content="https://linares-it.github.io/proyectos/face-audit/assets/hero-face-audit.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="FaceAudit AI | Auditoría Biométrica Facial Local · Linares.IT" />
+  <meta name="twitter:title" content="FaceAudit AI | Auditoría Biométrica Facial Local | Linares-it" />
   <meta name="twitter:description"
     content="Herramienta 100 % local en Python para auditar por lotes si los avatares o imágenes generadas por IA preservan la identidad facial frente a fotografías reales usando DeepFace y distancia coseno." />
   <meta name="twitter:image" content="https://linares-it.github.io/proyectos/face-audit/assets/hero-face-audit.webp" />
@@ -36,6 +36,10 @@
     }
   }
   </script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -139,11 +143,11 @@
 <body
   class="relative bg-surface-900 text-slate-200 font-sans antialiased selection:bg-brand-500/30 selection:text-white">
 
-  <!-- Fondo atmosférico fijo (interfaz del proyecto + degradado difuminado) -->
+  <!-- Fondo atmosférico fijo (gradiente CSS + slot listo para futuro fondo fotográfico) -->
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <img src="./assets/hero-face-audit.webp" alt="" aria-hidden="true"
-      class="h-full w-full object-cover opacity-15 blur-sm scale-105" />
+    <!-- <img src="./assets/bg-face-audit.webp" alt="" aria-hidden="true" class="h-full w-full object-cover opacity-15 blur-sm scale-105" /> -->
     <div class="absolute inset-0 bg-gradient-to-b from-surface-950/90 via-surface-900/92 to-surface-950"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(16,185,129,0.10),transparent_60%)]"></div>
   </div>
 
   <!-- Navegación superior + barra de progreso -->
@@ -161,7 +165,7 @@
           EL
         </span>
         <span class="hidden sm:inline text-xs font-semibold tracking-wider text-slate-300">
-          LINARES<span class="text-brand-400">.IT</span>
+          LINARES<span class="text-brand-400">-IT</span>
         </span>
       </a>
     </div>
@@ -172,7 +176,7 @@
   <!-- HERO DEL PROYECTO -->
   <section class="mx-auto max-w-5xl px-6 pt-16 pb-20 text-center md:pt-24">
     <div
-      class="inline-flex items-center gap-2 rounded-md border border-brand-500/20 bg-brand-500/10 px-3 py-1 font-mono text-xs font-medium text-brand-400">
+      class="inline-flex items-center gap-2 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-medium text-emerald-400">
       OPEN SOURCE · v0.1.0 · PYTHON &amp; FLET · LICENCIA MIT
     </div>
 
@@ -203,7 +207,7 @@
     <div class="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <div class="rounded-xl border border-slate-800/80 bg-surface-800/60 p-4 backdrop-blur-sm">
         <div class="font-mono text-xs text-emerald-400">PRIVACIDAD</div>
-        <div class="mt-1 text-sm font-semibold text-white">Privacidad Total (100% Local)</div>
+        <div class="mt-1 text-sm font-semibold text-white">Procesamiento 100 % local</div>
       </div>
       <div class="rounded-xl border border-slate-800/80 bg-surface-800/60 p-4 backdrop-blur-sm">
         <div class="font-mono text-xs text-brand-400">INTERFAZ DUAL</div>
@@ -239,9 +243,9 @@
           Validar identidad facial a escala sin revisión manual ni riesgos de privacidad
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          Al generar decenas o cientos de retratos y avatares con IA, la identidad del rostro suele degradarse o
-          alterarse de forma sutil. Auditar manualmente cada imagen contra fotos reales es lento y subjetivo, mientras que
-          usar APIs externas expone datos biométricos sensibles.
+          Al generar retratos con IA, la identidad facial suele alterarse sutilmente. Comparar lotes contra fotos reales
+          a mano es lento y subjetivo, y usar APIs externas expone datos biométricos; la ejecución 100 % local evita
+          ambos riesgos.
         </p>
         <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
           <li class="flex items-start gap-2.5">
@@ -282,14 +286,14 @@
           Inferencia determinista con DeepFace y clasificación por distancia coseno
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          El núcleo ejecuta <code class="font-mono text-xs text-slate-200">DeepFace.find</code> de forma local con
-          modelos intercambiables (<code class="font-mono text-xs text-slate-200">Facenet512</code>, <code
+          El núcleo ejecuta <code class="font-mono text-xs text-slate-200">DeepFace.find</code> de forma 100 % local
+          con modelos intercambiables (<code class="font-mono text-xs text-slate-200">Facenet512</code>, <code
             class="font-mono text-xs text-slate-200">ArcFace</code>, <code
             class="font-mono text-xs text-slate-200">VGG-Face</code>, <code
-            class="font-mono text-xs text-slate-200">SFace</code>) y detectores como <code
-            class="font-mono text-xs text-slate-200">retinaface</code> o <code
-            class="font-mono text-xs text-slate-200">mtcnn</code>. Cada imagen recibe una clasificación objetiva según
-          su menor distancia coseno, aislando errores individuales sin abortar el lote.
+            class="font-mono text-xs text-slate-200">SFace</code>) y detectores (<code
+            class="font-mono text-xs text-slate-200">retinaface</code>, <code
+            class="font-mono text-xs text-slate-200">mtcnn</code>). Clasifica cada imagen por menor distancia coseno,
+          aislando fallos sin abortar el lote.
         </p>
         <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
           <li class="flex items-start gap-2.5">
@@ -318,11 +322,10 @@
           Monorepo <code class="font-mono text-brand-400">src/</code> limpio con escritorio visual-first y consola dual
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          La lógica biométrica vive aislada en <code class="font-mono text-xs text-brand-400">core/</code>,
-          completamente desacoplada de la interfaz gráfica y de la terminal. Esto permite operar tanto desde la
-          aplicación de escritorio en <strong class="text-slate-200">Flet 1.x Material 3</strong> (con galería en tiempo
-          real y modal comparativo lado a lado) como desde una <strong class="text-slate-200">CLI dual</strong> con
-          asistente interactivo guiado o banderas para automatización.
+          La lógica biométrica en <code class="font-mono text-xs text-brand-400">core/</code> opera desacoplada de la
+          interfaz y la terminal. Permite auditar desde la app de escritorio en <strong class="text-slate-200">Flet 1.x
+            Material 3</strong> (galería y comparativa lado a lado) o mediante una <strong class="text-slate-200">CLI
+            dual</strong>.
         </p>
         <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
           <li class="flex items-start gap-2.5">
@@ -366,11 +369,11 @@
           Informes estructurados y empaquetado como ejecutable local (v0.1.0) con pruebas automatizadas
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          Cada auditoría genera evidencia trazable en múltiples formatos: libro Excel formateado (<code
+          Cada auditoría genera evidencia en libro Excel formateado (<code
             class="font-mono text-xs text-slate-200">reporte_auditoria.xlsx</code>), tabla CSV con BOM UTF-8 (<code
             class="font-mono text-xs text-slate-200">reporte_auditoria.csv</code>) y bitácora incremental (<code
-            class="font-mono text-xs text-slate-200">log_auditoria.txt</code>). Además, el proyecto se distribuye como
-          paquete <code class="font-mono text-xs text-slate-200">.whl</code> y ejecutables independientes para Windows.
+            class="font-mono text-xs text-slate-200">log_auditoria.txt</code>). Además, se distribuye como paquete
+          <code class="font-mono text-xs text-slate-200">.whl</code> y ejecutables independientes para Windows.
         </p>
         <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
           <li class="flex items-start gap-2.5">
@@ -452,7 +455,7 @@
         class="group flex flex-col items-start sm:items-end rounded-xl border border-slate-800 bg-surface-800/40 p-5 hover:border-brand-500/60 transition-colors text-left sm:text-right">
         <span class="font-mono text-xs text-amber-400">SIGUIENTE PROYECTO →</span>
         <span class="mt-1 text-sm font-semibold text-slate-200 group-hover:text-white">
-          Ecosistema POS e Inventario
+          Ecosistema POS, Inventario y Trazabilidad
         </span>
       </a>
     </div>
@@ -462,7 +465,7 @@
   <footer class="border-t border-slate-800/80 bg-surface-950/90 py-8">
     <div
       class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-slate-500 sm:flex-row">
-      <div class="font-mono font-semibold text-slate-300">LINARES<span class="text-brand-400">.IT</span></div>
+      <div class="font-mono font-semibold text-slate-300">LINARES<span class="text-brand-400">-IT</span></div>
       <div>© 2026 Eduardo Linares Peñailillo · Santiago, Chile</div>
     </div>
   </footer>

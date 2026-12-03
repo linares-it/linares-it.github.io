@@ -4,20 +4,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spec-Audit v0.2.0 | Auditoría Determinística de Specs · Linares.IT</title>
+  <title>Spec-Audit v0.2.0 | Auditoría Determinística de Specs | Linares-it</title>
   <meta name="description"
     content="Motor determinístico en Python (BM25Okapi + IDF + anclas técnicas) con CLI y GUI de escritorio en Flet 1.x para auditar especificaciones en flujos Spec-Driven Development." />
   <link rel="canonical" href="https://linares-it.github.io/proyectos/spec-audit/" />
-  <meta property="og:title" content="Spec-Audit v0.2.0 | Auditoría Determinística de Specs · Linares.IT" />
+  <meta property="og:title" content="Spec-Audit v0.2.0 | Auditoría Determinística de Specs | Linares-it" />
   <meta property="og:description"
     content="Motor determinístico en Python (BM25Okapi + IDF + anclas técnicas) con CLI y GUI de escritorio en Flet 1.x para auditar especificaciones en flujos Spec-Driven Development." />
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Linares IT" />
+  <meta property="og:site_name" content="Linares-it" />
   <meta property="og:locale" content="es_CL" />
   <meta property="og:url" content="https://linares-it.github.io/proyectos/spec-audit/" />
   <meta property="og:image" content="https://linares-it.github.io/proyectos/spec-audit/assets/01-hero-gui.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Spec-Audit v0.2.0 | Auditoría Determinística de Specs · Linares.IT" />
+  <meta name="twitter:title" content="Spec-Audit v0.2.0 | Auditoría Determinística de Specs | Linares-it" />
   <meta name="twitter:description"
     content="Motor determinístico en Python (BM25Okapi + IDF + anclas técnicas) con CLI y GUI de escritorio en Flet 1.x para auditar especificaciones en flujos Spec-Driven Development." />
   <meta name="twitter:image" content="https://linares-it.github.io/proyectos/spec-audit/assets/01-hero-gui.webp" />
@@ -36,6 +36,10 @@
     }
   }
   </script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -139,11 +143,11 @@
 <body
   class="relative bg-surface-900 text-slate-200 font-sans antialiased selection:bg-brand-500/30 selection:text-white">
 
-  <!-- Fondo atmosférico fijo (arquitectura técnica / código difuminado) -->
+  <!-- Fondo atmosférico fijo (gradiente CSS + slot listo para futuro fondo fotográfico) -->
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <img src="./assets/01-hero-gui.webp" alt="" aria-hidden="true"
-      class="h-full w-full object-cover opacity-15 blur-sm scale-105" />
+    <!-- <img src="./assets/bg-spec-audit.webp" alt="" aria-hidden="true" class="h-full w-full object-cover opacity-15 blur-sm scale-105" /> -->
     <div class="absolute inset-0 bg-gradient-to-b from-surface-950/90 via-surface-900/92 to-surface-950"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(16,185,129,0.10),transparent_60%)]"></div>
   </div>
 
   <!-- Navegación superior + barra de progreso -->
@@ -161,7 +165,7 @@
           EL
         </span>
         <span class="hidden sm:inline text-xs font-semibold tracking-wider text-slate-300">
-          LINARES<span class="text-brand-400">.IT</span>
+          LINARES<span class="text-brand-400">-IT</span>
         </span>
       </a>
     </div>
@@ -232,10 +236,9 @@
           Specs duplicadas y ruido de contexto
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          Al trabajar con Spec-Driven Development y agentes de código, los repositorios acumulan decenas de archivos
-          <code class="font-mono text-xs text-brand-400">.spec.md</code> y decisiones de arquitectura. Validar a mano
-          si un requerimiento nuevo ya existe consume tiempo, y delegarlo a un LLM quema tokens y produce respuestas
-          inconsistentes.
+          En flujos Spec-Driven Development con agentes de código, los repositorios acumulan decenas de archivos
+          <code class="font-mono text-xs text-brand-400">.spec.md</code>. Verificar manualmente si un requerimiento ya
+          existe consume tiempo, y delegarlo a un LLM quema tokens con respuestas inconsistentes.
         </p>
         <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
           <li class="flex items-start gap-2.5">
@@ -253,7 +256,7 @@
         <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
           <img src="./assets/02-problema-sdd.webp"
             alt="Escena 1: Caos de especificaciones duplicadas frente a auditoría estructurada"
-            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+            class="aspect-video w-full rounded-xl object-cover" loading="lazy" />
         </div>
       </div>
     </section>
@@ -264,7 +267,7 @@
         <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
           <img src="./assets/03-motor-bm25.webp"
             alt="Escena 2: Motor determinístico BM25Okapi con ponderación IDF y extracción de anclas"
-            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+            class="aspect-video w-full rounded-xl object-cover" loading="lazy" />
         </div>
       </div>
 
@@ -274,10 +277,9 @@
           BM25Okapi + IDF + Anclas técnicas
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          En lugar de depender de modelos probabilísticos, el motor indexa el repositorio localmente y evalúa cada ítem
-          de la spec candidata combinando recuperación léxica <code
-            class="font-mono text-xs text-slate-200">BM25Okapi</code>,
-          ponderación inversa de frecuencia y coincidencia exacta de anclas (endpoints, rutas, nombres de tablas e IDs).
+          Sin depender de modelos probabilísticos, el motor indexa el repositorio localmente y evalúa cada ítem
+          candidato combinando recuperación léxica <code class="font-mono text-xs text-slate-200">BM25Okapi</code>,
+          ponderación inversa de frecuencia y coincidencia exacta de anclas (endpoints, rutas, tablas e IDs).
         </p>
         <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
           <li class="flex items-start gap-2.5">
@@ -287,8 +289,8 @@
           </li>
           <li class="flex items-start gap-2.5">
             <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
-            <span>Ejecución local inmediata sin latencia de red ni llamadas a APIs externas, con resultados deterministas
-              y reproducibles y trazabilidad exacta de los archivos coincidentes.</span>
+            <span>Ejecución local inmediata sin latencia de red ni llamadas a APIs externas, con resultados deterministas,
+              reproducibles y trazabilidad exacta de los archivos coincidentes.</span>
           </li>
         </ul>
       </div>
@@ -326,7 +328,7 @@
         <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
           <img src="./assets/04-monorepo-arquitectura.webp"
             alt="Escena 3: Diagrama visual de arquitectura Monorepo con core, cli y gui Flet"
-            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+            class="aspect-video w-full rounded-xl object-cover" loading="lazy" />
         </div>
       </div>
     </section>
@@ -337,7 +339,7 @@
         <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
           <img src="./assets/05-reportes-salida.webp"
             alt="Escena 4: Reportes generados informe.md y resumen.csv listos para revisión"
-            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+            class="aspect-video w-full rounded-xl object-cover" loading="lazy" />
         </div>
       </div>
 
@@ -414,11 +416,11 @@
         </span>
       </a>
 
-      <a href="../ecosistema-pos/"
+      <a href="../sap-abap-mt940/"
         class="group flex flex-col items-start sm:items-end rounded-xl border border-slate-800 bg-surface-800/40 p-5 hover:border-brand-500/60 transition-colors text-left sm:text-right">
-        <span class="font-mono text-xs text-amber-400">SIGUIENTE PROYECTO →</span>
+        <span class="font-mono text-xs text-brand-400">SIGUIENTE PROYECTO →</span>
         <span class="mt-1 text-sm font-semibold text-slate-200 group-hover:text-white">
-          Ecosistema POS e Inventario
+          Suite SAP ABAP MT940 — Carga Masiva FI
         </span>
       </a>
     </div>
@@ -427,7 +429,7 @@
   <footer class="border-t border-slate-800/80 bg-surface-950/90 py-8">
     <div
       class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-slate-500 sm:flex-row">
-      <div class="font-mono font-semibold text-slate-300">LINARES<span class="text-brand-400">.IT</span></div>
+      <div class="font-mono font-semibold text-slate-300">LINARES<span class="text-brand-400">-IT</span></div>
       <div>© 2026 Eduardo Linares Peñailillo · Santiago, Chile</div>
     </div>
   </footer>

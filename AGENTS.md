@@ -17,8 +17,8 @@ Sitio web estático de portafolio profesional para **GitHub Pages** (`https://li
 - **Interactividad y animaciones:**
   - `index.html`: JavaScript vanilla inline mínimo para el carrusel de proyectos (`#projects-carousel`, Scroll Snap + botones + indicadores).
   - `proyectos/*/index.html`: Animaciones CSS nativas Scroll-Driven (`animation-timeline: scroll(root)` y `animation-timeline: view()`) con fallback para `prefers-reduced-motion: reduce`.
-- **Formulario de contacto:** Envío directo desde HTML (`POST`) hacia la API externa de Web3Forms (`https://api.web3forms.com/submit`), actualmente con el placeholder `TU_WEB3FORMS_ACCESS_KEY`.
-- **SEO y verificación:** `robots.txt`, `sitemap.xml` y archivo de verificación `google93d3b43181bc93f1.html`.
+- **Formulario de contacto:** Envío directo desde HTML (`POST`) hacia la API externa de Web3Forms (`https://api.web3forms.com/submit`), con la clave pública (`access_key`) ya configurada en `index.html`, la cual **no debe modificarse ni reemplazarse**.
+- **SEO, LLMs y verificación:** `robots.txt`, `sitemap.xml`, `llms.txt`, bloques `JSON-LD` (`<script type="application/ld+json">`) y archivo de verificación `google93d3b43181bc93f1.html`.
 - **Hosting:** GitHub Pages servido directamente desde los archivos estáticos del repositorio.
 
 ---
@@ -69,20 +69,37 @@ Tras cualquier cambio, realizar verificación manual sobre `http://localhost:800
 
 ```text
 linares-it.github.io/
-├── index.html                           # Landing principal (Hero, Especialidades, Proyectos, Stack, Contacto, Footer)
+├── index.html                           # Landing principal (Hero, Especialidades, Proyectos, Cifras, En acción, Stack, Contacto, Footer)
+├── favicon.ico                          # Favicon multi-resolución (16x16, 32x32, 48x48)
 ├── assets/
 │   ├── avatar.png
+│   ├── favicon-48x48.png
+│   ├── favicon-96x96.png
+│   ├── apple-touch-icon.png
 │   └── carousel/                        # Imágenes .webp para slides del carrusel en index.html
-│       ├── pos-tablet-zebra.webp
-│       └── spec-audit-gui.webp
+│       ├── servicio-tecnico-card.webp
+│       ├── spec-audit-gui.webp
+│       ├── sap-mt940-card.webp
+│       ├── face-audit-card.webp
+│       └── pos-tablet-zebra.webp
 ├── proyectos/                           # Páginas individuales de casos de estudio (narrativa en 4 escenas)
-│   ├── ecosistema-pos/
+│   ├── servicio-tecnico/
 │   │   ├── index.html
-│   │   └── assets/                      # 01-hero-tablet-zebra.webp .. 05-ia-ocr-facturas.webp + bg-operacion-pos.webp
-│   └── spec-audit/
+│   │   └── assets/                      # hero-servicio-tecnico.webp + escena-01..04.webp
+│   ├── spec-audit/
+│   │   ├── index.html
+│   │   └── assets/                      # 01-hero-gui.webp .. 05-reportes-salida.webp
+│   ├── sap-abap-mt940/
+│   │   ├── index.html
+│   │   └── assets/                      # hero-mt940.webp + escena-01..04.webp
+│   ├── face-audit/
+│   │   ├── index.html
+│   │   └── assets/                      # hero-face-audit.webp + escena-01..04.webp
+│   └── ecosistema-pos/
 │       ├── index.html
-│       └── assets/                      # 01-hero-gui.webp .. 05-reportes-salida.webp
+│       └── assets/                      # 01-hero-tablet-zebra.webp .. 05-ia-ocr-facturas.webp + bg-operacion-pos.webp
 ├── google93d3b43181bc93f1.html          # Token de verificación de Google Search Console
+├── llms.txt                             # Resumen estructurado del portafolio para LLMs
 ├── robots.txt                           # Directivas de rastreo y URL del sitemap
 ├── sitemap.xml                          # Mapa del sitio XML (landing y proyectos)
 ├── README.md                            # Documentación general del repositorio
@@ -103,12 +120,20 @@ Cada archivo HTML define exactamente el mismo objeto `tailwind.config`:
 - **Cuerpo base:** `bg-surface-900 text-slate-200 font-sans antialiased selection:bg-brand-500/30 selection:text-white`.
 - **Contenedores y ritmo:** `mx-auto max-w-6xl px-6` en secciones principales (`max-w-5xl` / `max-w-4xl` en héroes y bloques centrados de proyectos). Encabezados de sección en `index.html` con acento `h-0.5 w-8 bg-brand-500`.
 - **Tarjetas:** `rounded-xl` o `rounded-2xl`, `border border-slate-800`, fondos `bg-surface-800/60` (o `/70`, `/50`, `/40`).
+- **Marca, metadatos y tono editorial:**
+  - Identidad oficial: usar siempre `Linares-it` en textos y metadatos (`og:site_name`, `JSON-LD`) y `LINARES-IT` en `<header>` / `<footer>`. En páginas de proyecto, `<title>`, `og:title` y `twitter:title` deben cerrar con `| Linares-it`. **Prohibido** usar `Linares.IT` o `Linares IT`.
+  - Tono editorial (anti-humo): redacción técnica, directa y verificable; evitar lenguaje inflado o pretencioso (ej. "Consultor Senior", "Consultoría regional", títulos grandilocuentes o métricas no defendibles).
+- **Carrusel en `index.html` (`#projects-carousel`) y galería `#en-accion`:**
+  - Badges superiores: siempre `rounded-md font-mono` con color por categoría (`brand` para sistemas corporativos/producción, `emerald` para Open Source MIT, `amber` para piloto/repo privado).
+  - Listas `<ul>`: siempre `text-slate-400`, viñetas `h-1.5 w-1.5` y encabezado en negrita (`<strong class="text-slate-200">...</strong>`) al inicio de cada ítem.
+  - Etiqueta de stack al pie de cada slide: siempre `font-mono text-xs text-slate-500`.
+  - Galería `#en-accion`: muestra 4 tarjetas; el proyecto que abre el carrusel (Slide 1) no debe repetirse en `#en-accion` para evitar imágenes duplicadas en el primer recorrido.
 - **Páginas de proyecto (`proyectos/<slug>/index.html`):**
-  1. Fondo fijo atmosférico con imagen difuminada (`opacity-15 blur-sm scale-105`) y degradado oscuro.
-  2. `<header>` sticky con enlace `← Volver al Portafolio` (`../../#proyectos`), marca `EL / LINARES.IT` (`../../`) y barra `.reading-progress`.
-  3. Hero del proyecto con badge `font-mono`, `<h1>`, resumen, grid de 3 pilares y captura principal.
-  4. `<main>` con 4 escenas numeradas (`01 //` a `04 //`) alternando columnas en desktop (`order-2 lg:order-1` y `order-1 lg:order-2`) usando `.scroll-text` y `.scroll-media`.
-  5. Bloque "Stack de la Solución/Herramienta", CTA de cierre, `<nav aria-label="Navegación entre proyectos">` y `<footer>`.
+  1. Fondo fijo atmosférico: usar un degradado radial CSS acorde a la categoría (`rgba(59,130,246,0.12)` para proyectos corporativos; `rgba(16,185,129,0.10)` para Open Source) sobre el degradado oscuro base, más un slot opcional (comentado o activo) para foto ambiental dedicada (`./assets/bg-<slug>.webp` con `opacity-15 blur-sm scale-105`). **Prohibido reutilizar capturas de interfaz (`hero-*.webp` / `01-hero-gui.webp`) como fondo difuminado.**
+  2. `<header>` sticky con enlace `← Volver al Portafolio` (`../../#proyectos`), marca `EL / LINARES-IT` (`../../`) y barra `.reading-progress`.
+  3. Hero del proyecto con badge `font-mono` (mismo código de color por categoría que el carrusel: `brand`, `emerald` o `amber`), `<h1>`, resumen, grid de pilares y captura principal.
+  4. `<main>` con 4 escenas numeradas (`01 //` a `04 //`) alternando columnas en desktop (`order-2 lg:order-1` y `order-1 lg:order-2`) usando `.scroll-text` y `.scroll-media`. Las imágenes de las 4 escenas deben usar siempre `aspect-video w-full rounded-xl object-cover` (prohibido usar alturas fijas como `h-64 sm:h-80`). Cada párrafo `<p>` de escena debe mantenerse entre **30 y 38 palabras** para alinear verticalmente con la imagen; el detalle técnico va en los bullets `<ul>`, evitando repetir lo que ya dice el `<h2>` o los bullets.
+  5. Bloque "Stack de la Solución/Herramienta", CTA de cierre, `<nav aria-label="Navegación entre proyectos">` con cadena secuencial cerrada (`SIGUIENTE PROYECTO →` en el orden exacto del carrusel) y `<footer>`.
 - **Imágenes:** Preferir formato `.webp`, bordes `rounded-xl`, `object-cover` y `loading="lazy"` en imágenes fuera del primer pantallazo. En `proyectos/<slug>/assets/`, numerar las imágenes de escenas (`01-*.webp`, `02-*.webp`, etc.).
 - **Iconos y enlaces externos:** Usar `<svg>` inline con `fill="currentColor"` o `stroke="currentColor"`. Todo enlace externo debe incluir `target="_blank" rel="noopener noreferrer"`.
 - **Idioma:** Todo el contenido visible, textos alternativos (`alt`), `aria-label` y comentarios HTML van en **español**.
@@ -122,10 +147,18 @@ Cada archivo HTML define exactamente el mismo objeto `tailwind.config`:
 3. **Usar rutas relativas consistentes:**
    - Desde `index.html`: `./assets/...`, `./proyectos/<slug>/`.
    - Desde `proyectos/<slug>/index.html`: `./assets/...`, `../../#proyectos`, `../../#contacto`, `../<otro-slug>/`.
-   No usar rutas absolutas tipo `/assets/...` que puedan romperse si se sirve bajo un subdirectorio.
-4. **Verificar existencia de todo activo referenciado:** Antes de finalizar cambios en HTML, comprobar que cada `src` e `href` local existe exactamente con ese nombre en disco. *(Estado actual conocido: `proyectos/spec-audit/index.html` referencia `./assets/bg-spec-audit.webp`, archivo que actualmente no existe en `proyectos/spec-audit/assets/`).*
-5. **Mantener sincronía del carrusel en `index.html`:** El script inline calcula `totalSlides = dots.length`. Si agregas o eliminas un `<article>` dentro de `#projects-carousel`, debes actualizar simultáneamente los botones `data-index` en `#carousel-dots` y el texto inicial de `#carousel-counter` (`01 / 0N`).
-6. **Proteger archivos de SEO y verificación:** No eliminar ni alterar `google93d3b43181bc93f1.html`, `robots.txt` ni `sitemap.xml` salvo instrucción expresa (actualizar `sitemap.xml` únicamente al añadir/quitar rutas públicas).
-7. **No hardcodear secretos ni inventar claves:** No agregar tokens privados, API keys ni archivos `.env` al repositorio. En el formulario Web3Forms de `index.html`, respetar el placeholder `TU_WEB3FORMS_ACCESS_KEY` a menos que el usuario provea explícitamente la clave pública del formulario.
+   No usar rutas absolutas tipo `/assets/...` para enlaces internos o imágenes de contenido que puedan romperse si se sirve bajo un subdirectorio (excepción: las etiquetas de favicon en `<head>` usan `/favicon.ico` y `/assets/...`).
+4. **Verificar existencia de todo activo referenciado:** Antes de finalizar cambios en HTML, comprobar que cada `src` e `href` local activo existe exactamente con ese nombre en disco.
+5. **Mantener sincronía del carrusel, `#stack` y `#en-accion` en `index.html`:**
+   - El script inline calcula `totalSlides = dots.length`. Si agregas o eliminas un `<article>` dentro de `#projects-carousel`, actualizar simultáneamente los botones `data-index` en `#carousel-dots` y el texto inicial de `#carousel-counter` (`01 / 0N`).
+   - Respetar la uniformidad visual de los slides (`rounded-md font-mono` con color por categoría, `<ul>` con `text-slate-400`, viñetas `h-1.5 w-1.5` y `<strong class="text-slate-200">`, y stack al pie con `font-mono text-xs text-slate-500`).
+   - Al agregar un nuevo proyecto con tecnologías nuevas, reflejarlas también en la sección `#stack` de `index.html`.
+   - Mantener la regla de no duplicación en `#en-accion` (4 tarjetas, excluyendo el Slide 1 del carrusel).
+6. **Proteger archivos de SEO y validar JSON-LD:** No eliminar ni alterar `google93d3b43181bc93f1.html`, `robots.txt`, `sitemap.xml` ni `llms.txt` salvo instrucción expresa (actualizar `sitemap.xml` únicamente al añadir/quitar rutas públicas). Tras cualquier edición en metadatos, validar que todos los bloques `<script type="application/ld+json">` sean JSON válido.
+7. **No hardcodear secretos y preservar la clave pública de Web3Forms:** No agregar tokens privados, API keys ni archivos `.env` al repositorio. En el formulario Web3Forms de `index.html`, preservar intacta la `access_key` pública ya configurada (`6d4209bf-aebe-4a6a-8936-41f51c8616ad`).
 8. **Accesibilidad y movimiento reducido:** Conservar `aria-label` en botones/enlaces sin texto visible, `alt="" aria-hidden="true"` en imágenes decorativas de fondo, `alt` descriptivo en imágenes informativas y las reglas `@media (prefers-reduced-motion: reduce)` en páginas con animaciones CSS.
-9. **No modificar copy de identidad sin permiso:** No alterar datos biográficos, enlaces de contacto (`linares-it`) ni textos de casos de estudio salvo que la tarea lo requiera explícitamente.
+9. **Cumplir estándar de marca, tono editorial y páginas de proyecto:**
+   - Respetar estrictamente la marca `Linares-it` / `LINARES-IT` y cierres `| Linares-it` en `<title>`, `og:title` y `twitter:title` (nunca `Linares.IT` ni `Linares IT`).
+   - Mantener tono técnico directo (sin humo ni adjetivos grandilocuentes).
+   - En `proyectos/<slug>/index.html`: usar fondo con gradiente radial por categoría más slot opcional `./assets/bg-<slug>.webp` (sin reutilizar `hero-*.webp`), badge del Hero con el color de categoría del carrusel, imágenes de las 4 escenas con `aspect-video w-full rounded-xl object-cover`, párrafos `<p>` de **30 a 38 palabras**, y mantener la cadena cerrada de `SIGUIENTE PROYECTO →` en el orden exacto del carrusel (sin bucles rotos ni proyectos huérfanos).
+10. **No modificar copy de identidad sin permiso:** No alterar datos biográficos, enlaces de contacto (`linares-it`) ni textos de casos de estudio salvo que la tarea lo requiera explícitamente.

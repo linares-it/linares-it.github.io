@@ -4,20 +4,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Suite SAP ABAP MT940 | Orquestación de Cartolas · Linares.IT</title>
+  <title>Suite SAP ABAP MT940 | Orquestación de Cartolas | Linares-it</title>
   <meta name="description"
     content="Caso de estudio: herramienta empresarial en SAP ECC diseñada para superar la rigidez de la transacción estándar FF_5 mediante orquestación ABAP OO (patrón Adapter / Wrapper), parametrización operativa, gestor de reprocesos ALV, auditoría SLG1 y reporte diario vía SCOT/SOST." />
   <link rel="canonical" href="https://linares-it.github.io/proyectos/sap-abap-mt940/" />
-  <meta property="og:title" content="Suite SAP ABAP MT940 | Orquestación de Cartolas · Linares.IT" />
+  <meta property="og:title" content="Suite SAP ABAP MT940 | Orquestación de Cartolas | Linares-it" />
   <meta property="og:description"
     content="Caso de estudio: herramienta empresarial en SAP ECC diseñada para superar la rigidez de la transacción estándar FF_5 mediante orquestación ABAP OO (patrón Adapter / Wrapper), parametrización operativa, gestor de reprocesos ALV, auditoría SLG1 y reporte diario vía SCOT/SOST." />
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Linares IT" />
+  <meta property="og:site_name" content="Linares-it" />
   <meta property="og:locale" content="es_CL" />
   <meta property="og:url" content="https://linares-it.github.io/proyectos/sap-abap-mt940/" />
   <meta property="og:image" content="https://linares-it.github.io/proyectos/sap-abap-mt940/assets/hero-mt940.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Suite SAP ABAP MT940 | Orquestación de Cartolas · Linares.IT" />
+  <meta name="twitter:title" content="Suite SAP ABAP MT940 | Orquestación de Cartolas | Linares-it" />
   <meta name="twitter:description"
     content="Caso de estudio: herramienta empresarial en SAP ECC diseñada para superar la rigidez de la transacción estándar FF_5 mediante orquestación ABAP OO (patrón Adapter / Wrapper), parametrización operativa, gestor de reprocesos ALV, auditoría SLG1 y reporte diario vía SCOT/SOST." />
   <meta name="twitter:image" content="https://linares-it.github.io/proyectos/sap-abap-mt940/assets/hero-mt940.webp" />
@@ -35,6 +35,10 @@
     }
   }
   </script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -138,11 +142,11 @@
 <body
   class="relative bg-surface-900 text-slate-200 font-sans antialiased selection:bg-brand-500/30 selection:text-white">
 
-  <!-- Fondo atmosférico fijo -->
+  <!-- Fondo atmosférico fijo (gradiente CSS + slot listo para futuro fondo fotográfico) -->
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <img src="./assets/hero-mt940.webp" alt="" aria-hidden="true"
-      class="h-full w-full object-cover opacity-15 blur-sm scale-105" />
+    <!-- <img src="./assets/bg-sap-mt940.webp" alt="" aria-hidden="true" class="h-full w-full object-cover opacity-15 blur-sm scale-105" /> -->
     <div class="absolute inset-0 bg-gradient-to-b from-surface-950/90 via-surface-900/92 to-surface-950"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.12),transparent_60%)]"></div>
   </div>
 
   <!-- Navegación superior + barra de progreso -->
@@ -160,7 +164,7 @@
           EL
         </span>
         <span class="hidden sm:inline text-xs font-semibold tracking-wider text-slate-300">
-          LINARES<span class="text-brand-400">.IT</span>
+          LINARES<span class="text-brand-400">-IT</span>
         </span>
       </a>
     </div>
@@ -234,12 +238,10 @@
           Automatización de lectura por banco sin carga archivo por archivo
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          En la operación diaria de Tesorería, ejecutar la transacción estándar <code
-            class="font-mono text-xs text-slate-200">FF_5</code> archivo por archivo entre múltiples bancos y
-          sociedades genera fricción y riesgo de omisiones. Este monitor centralizado automatiza la lectura desde <code
-            class="font-mono text-xs text-slate-200">AL11</code> por banco y sociedad en una sola pantalla, incorporando
-          accesos directos al panel de parametrización operativa, al gestor de reprocesos y al log diario en <code
-            class="font-mono text-xs text-slate-200">SLG1</code>.
+          Ejecutar <code class="font-mono text-xs text-slate-200">FF_5</code> manualmente entre múltiples bancos y
+          sociedades genera fricción y omisiones en conciliación bancaria. El monitor automatiza la lectura desde
+          <code class="font-mono text-xs text-slate-200">AL11</code> en una pantalla, integrando accesos a
+          parametrización, reprocesos y log en <code class="font-mono text-xs text-slate-200">SLG1</code>.
         </p>
         <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
           <li class="flex items-start gap-2.5">
@@ -262,7 +264,7 @@
         <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
           <img src="./assets/escena-01-toolbar-MT940T01.webp"
             alt="Escena 1: Monitor centralizado en SAP ECC con barra de herramientas integrada para cartolas MT940"
-            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+            class="aspect-video w-full rounded-xl object-cover" loading="lazy" />
         </div>
       </div>
     </section>
@@ -273,7 +275,7 @@
         <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
           <img src="./assets/escena-02-menu-MT940T02.webp"
             alt="Escena 2: Panel de parametrización operativa en Dynpro para rutas AL11 y reglas por sociedad y banco"
-            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+            class="aspect-video w-full rounded-xl object-cover" loading="lazy" />
         </div>
       </div>
 
@@ -283,11 +285,10 @@
           Operación parametrizable por sociedad y banco sin intervenir el núcleo
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          Desde la barra del monitor principal se despliega un panel Dynpro dedicado que despacha directamente hacia
-          vistas de mantenimiento estándar (<code class="font-mono text-xs text-slate-200">SM30</code> y <code
-            class="font-mono text-xs text-slate-200">GS02</code>). Permite administrar reglas funcionales como cuentas
-          bancarias sustitutas, rutas de directorio en <code class="font-mono text-xs text-slate-200">AL11</code> y
-          tipos de proceso por sociedad y banco.
+          Desde el monitor principal se despliega un panel Dynpro dedicado que despacha hacia vistas estándar (<code
+            class="font-mono text-xs text-slate-200">SM30</code> y <code
+            class="font-mono text-xs text-slate-200">GS02</code>). Permite configurar cuentas bancarias sustitutas,
+          rutas de directorio en <code class="font-mono text-xs text-slate-200">AL11</code> y tipos de proceso.
         </p>
         <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
           <li class="flex items-start gap-2.5">
@@ -312,12 +313,10 @@
           Control de excepciones en 3 modos: Reintento, ALV y Carga Manual
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          El gestor de reprocesos centraliza el tratamiento de incidencias operativas en tres modos claros: (1)
-          reintento automático sobre la cola de errores, re-ejecutando el flujo vía <code
-            class="font-mono text-xs text-slate-200">SUBMIT</code> para actualizar su estado y contador de intentos; (2)
-          visualización en grilla ALV para auditar registros erróneos y reprocesados; y (3) carga manual excepcional a
-          <code class="font-mono text-xs text-slate-200">AL11</code> cuando un archivo no ingresa por el flujo
-          automático habitual.
+          El gestor trata incidencias en tres modos: (1) reintento automático sobre errores vía <code
+            class="font-mono text-xs text-slate-200">SUBMIT</code> actualizando estado e intentos; (2) grilla ALV para
+          auditar registros fallidos y reprocesados; y (3) carga manual excepcional a <code
+            class="font-mono text-xs text-slate-200">AL11</code>.
         </p>
         <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
           <li class="flex items-start gap-2.5">
@@ -336,7 +335,7 @@
         <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
           <img src="./assets/escena-03-reintentos-MT940T03.webp"
             alt="Escena 3: Gestor de reprocesos con modos de reintento automático, monitor ALV y carga manual excepcional"
-            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+            class="aspect-video w-full rounded-xl object-cover" loading="lazy" />
         </div>
       </div>
     </section>
@@ -347,7 +346,7 @@
         <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
           <img src="./assets/escena-04-slg1-sost.webp"
             alt="Escena 4: Auditoría filtrada en SLG1 y reporte diario HTML automático vía SCOT/SOST"
-            class="w-full h-64 sm:h-80 rounded-xl object-cover" loading="lazy" />
+            class="aspect-video w-full rounded-xl object-cover" loading="lazy" />
         </div>
       </div>
 
@@ -357,12 +356,10 @@
           Log filtrado en SLG1 y reporte diario por correo
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          Cada corrida queda auditada en el Application Log estándar de SAP (<code
-            class="font-mono text-xs text-slate-200">SLG1</code>) bajo un objeto de auditoría dedicado, accesible y
-          prefiltrado al día en curso desde el monitor centralizado. Al finalizar, el motor envía automáticamente vía
-          <code class="font-mono text-xs text-slate-200">SCOT/SOST</code> un correo HTML estructurado con dos tablas:
-          un cuadro resumen por banco (Errores, Procesados, Total) y el detalle archivo por archivo (Banco, Sociedad,
-          Cartola, Acción y Error).
+          Cada ejecución queda auditada en <code class="font-mono text-xs text-slate-200">SLG1</code> bajo un objeto
+          dedicado, prefiltrado al día desde el monitor. Al finalizar, el motor envía vía <code
+            class="font-mono text-xs text-slate-200">SCOT/SOST</code> un correo HTML con resumen por banco y detalle
+          por archivo.
         </p>
         <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
           <li class="flex items-start gap-2.5">
@@ -440,11 +437,11 @@
         </span>
       </a>
 
-      <a href="../ecosistema-pos/"
+      <a href="../face-audit/"
         class="group flex flex-col items-start sm:items-end rounded-xl border border-slate-800 bg-surface-800/40 p-5 hover:border-brand-500/60 transition-colors text-left sm:text-right">
-        <span class="font-mono text-xs text-amber-400">SIGUIENTE PROYECTO →</span>
+        <span class="font-mono text-xs text-emerald-400">SIGUIENTE PROYECTO →</span>
         <span class="mt-1 text-sm font-semibold text-slate-200 group-hover:text-white">
-          Ecosistema POS e Inventario
+          FaceAudit AI — Auditoría Biométrica Facial Local
         </span>
       </a>
     </div>
@@ -454,7 +451,7 @@
   <footer class="border-t border-slate-800/80 bg-surface-950/90 py-8">
     <div
       class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-slate-500 sm:flex-row">
-      <div class="font-mono font-semibold text-slate-300">LINARES<span class="text-brand-400">.IT</span></div>
+      <div class="font-mono font-semibold text-slate-300">LINARES<span class="text-brand-400">-IT</span></div>
       <div>© 2026 Eduardo Linares Peñailillo · Santiago, Chile</div>
     </div>
   </footer>
