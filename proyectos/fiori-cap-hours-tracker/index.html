@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Horas SAP (HH) | Fiori, CAP y OData V4 | Linares-it</title>
+  <meta name="description"
+    content="Herramienta de gestión personal de horas y estadísticas para consultores SAP construida con arquitectura Clean Core: SAPUI5 (sap_horizon), SAP CAP, OData V4 y SQLite." />
+  <link rel="canonical" href="https://linares-it.github.io/proyectos/fiori-cap-hours-tracker/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Control de Horas SAP (HH) | SAP Fiori, CAP & OData V4 | Linares-it" />
+  <meta property="og:description"
+    content="Gestión personal de carga y estadísticas para consultores SAP con SAPUI5 (sap_horizon), SAP CAP (Node.js), OData V4 y exportación nativa a Excel." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Linares-it" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:url" content="https://linares-it.github.io/proyectos/fiori-cap-hours-tracker/" />
+  <meta property="og:image"
+    content="https://linares-it.github.io/proyectos/fiori-cap-hours-tracker/assets/hero-fiori-cap-hours-tracker.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Control de Horas SAP (HH) | SAP Fiori, CAP & OData V4 | Linares-it" />
+  <meta name="twitter:description"
+    content="Gestión personal de carga y estadísticas para consultores SAP con SAPUI5 (sap_horizon), SAP CAP (Node.js), OData V4 y exportación nativa a Excel." />
+  <meta name="twitter:image"
+    content="https://linares-it.github.io/proyectos/fiori-cap-hours-tracker/assets/hero-fiori-cap-hours-tracker.webp" />
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Control de Horas SAP (HH) — Fiori CAP Tracker",
+    "description": "Herramienta de productividad y gestión personal de horas (HH) para consultores SAP construida bajo arquitectura Clean Core con SAPUI5 (sap_horizon), SAP CAP (Node.js), OData V4 y SQLite.",
+    "url": "https://linares-it.github.io/proyectos/fiori-cap-hours-tracker/",
+    "codeRepository": "https://github.com/linares-it/fiori-cap-hours-tracker",
+    "programmingLanguage": ["JavaScript", "Node.js", "SAPUI5", "CDS"],
+    "author": {
+      "@type": "Person",
+      "name": "Eduardo Linares Peñailillo",
+      "url": "https://linares-it.github.io/"
+    }
+  }
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: {
+              950: '#080D1A',
+              900: '#0B1120',
+              800: '#131C31',
+              700: '#1C2742',
+            },
+            brand: {
+              400: '#60A5FA',
+              500: '#3B82F6',
+              600: '#2563EB',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 1. Barra de progreso de lectura atada al scroll del documento */
+    @keyframes scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .reading-progress {
+      transform-origin: left;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* 2. Revelado narrativo de bloques de texto */
+    @keyframes reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(36px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-text {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 32%;
+    }
+
+    /* 3. Zoom suave + nitidez para imágenes de producto */
+    @keyframes reveal-media {
+      from {
+        opacity: 0.25;
+        transform: scale(0.92) translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .scroll-media {
+      animation: reveal-media linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 42%;
+    }
+
+    /* Respetar preferencia de movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+
+      .reading-progress,
+      .scroll-text,
+      .scroll-media {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="relative bg-surface-900 text-slate-200 font-sans antialiased selection:bg-brand-500/30 selection:text-white">
+
+  <!-- Fondo atmosférico fijo (gradiente CSS + slot listo para futuro fondo fotográfico) -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <!-- <img src="./assets/bg-fiori-cap-hours-tracker.webp" alt="" aria-hidden="true" class="h-full w-full object-cover opacity-15 blur-sm scale-105" /> -->
+    <div class="absolute inset-0 bg-gradient-to-b from-surface-950/90 via-surface-900/92 to-surface-950"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(16,185,129,0.10),transparent_60%)]"></div>
+  </div>
+
+  <!-- Navegación superior + barra de progreso -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-surface-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="../../#proyectos"
+        class="inline-flex items-center gap-2 font-mono text-xs text-slate-400 hover:text-white transition-colors">
+        <span>←</span>
+        <span>Volver al Portafolio</span>
+      </a>
+
+      <a href="../../" class="flex items-center gap-2.5 group">
+        <span
+          class="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-surface-800 font-mono text-xs font-bold text-white group-hover:border-brand-500 transition-colors">
+          EL
+        </span>
+        <span class="hidden sm:inline text-xs font-semibold tracking-wider text-slate-300">
+          LINARES<span class="text-brand-400">-IT</span>
+        </span>
+      </a>
+    </div>
+    <!-- Indicador dinámico de progreso -->
+    <div class="reading-progress h-0.5 w-full bg-gradient-to-r from-brand-600 via-brand-400 to-emerald-400"></div>
+  </header>
+
+  <!-- HERO DEL PROYECTO -->
+  <section class="mx-auto max-w-5xl px-6 pt-16 pb-20 text-center md:pt-24">
+    <div
+      class="inline-flex items-center gap-2 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-medium text-emerald-400">
+      SAP FIORI · SAP CAP · ODATA V4 · CLEAN CORE · OPEN SOURCE
+    </div>
+
+    <h1 class="mt-5 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+      Control de Horas SAP (HH): Gestión Personal de Carga y Estadísticas para Consultores
+    </h1>
+
+    <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+      Diseñada como una herramienta de productividad personal para consultores SAP, esta aplicación Fiori (<code
+        class="font-mono text-sm text-brand-400">sap_horizon</code>) centraliza el seguimiento diario de tickets, horas
+      invertidas y métricas de esfuerzo. Construida sobre SAP CAP y OData V4, ofrece una experiencia estándar y
+      desacoplada para mantener el control de tu propia operación técnica.
+    </p>
+
+    <!-- Enlace al repositorio -->
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="https://github.com/linares-it/fiori-cap-hours-tracker" target="_blank" rel="noopener noreferrer"
+        class="rounded-lg border border-slate-700 bg-surface-900 px-6 py-3 text-sm font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition-colors">
+        Ver Código en GitHub ↗
+      </a>
+    </div>
+
+    <!-- Tags técnicos -->
+    <div class="mx-auto mt-7 flex max-w-3xl flex-wrap justify-center gap-2 font-mono text-xs">
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1 text-slate-300">SAPUI5 (sap_horizon)</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1 text-slate-300">SAP CAP (Node.js)</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1 text-slate-300">OData V4</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1 text-slate-300">SQLite</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1 text-slate-300">Clean Core</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1 text-slate-300">Exportación .xlsx</span>
+    </div>
+
+    <!-- Métricas / Pilares clave -->
+    <div class="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
+      <div class="rounded-xl border border-slate-800/80 bg-surface-800/60 p-4 backdrop-blur-sm">
+        <div class="font-mono text-xs text-brand-400">KPIS EN VIVO</div>
+        <div class="mt-1 text-sm font-semibold text-white">4 indicadores sap.m.GenericTile</div>
+      </div>
+      <div class="rounded-xl border border-slate-800/80 bg-surface-800/60 p-4 backdrop-blur-sm">
+        <div class="font-mono text-xs text-emerald-400">CIERRE MENSUAL</div>
+        <div class="mt-1 text-sm font-semibold text-white">Exportación nativa a .xlsx</div>
+      </div>
+      <div class="rounded-xl border border-slate-800/80 bg-surface-800/60 p-4 backdrop-blur-sm">
+        <div class="font-mono text-xs text-amber-400">CLEAN CORE</div>
+        <div class="mt-1 text-sm font-semibold text-white">SAPUI5 + OData V4 + SAP CAP</div>
+      </div>
+    </div>
+
+    <!-- Imagen Principal Hero (carga prioritaria, sin loading="lazy") -->
+    <div
+      class="scroll-media mt-12 overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-2xl">
+      <img src="./assets/hero-fiori-cap-hours-tracker.webp"
+        alt="Interfaz SAP Fiori Horizon de Control de Horas SAP (HH) mostrando KPIs de esfuerzo y tabla de tickets"
+        class="aspect-video w-full max-h-[520px] rounded-xl object-cover" />
+    </div>
+  </section>
+
+  <!-- NARRATIVA EN 4 ESCENAS (SCROLL-DRIVEN) -->
+  <main class="mx-auto max-w-6xl space-y-24 px-6 py-12 md:space-y-32">
+
+    <!-- ESCENA 01 -->
+    <section class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="scroll-text lg:col-span-5">
+        <span class="font-mono text-xs font-medium text-brand-400">01 // GESTIÓN PERSONAL</span>
+        <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+          De las planillas dispersas a una bitácora operativa estructurada
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          En consultoría SAP, complementar plataformas corporativas con hojas de cálculo sueltas genera archivos
+          desactualizados y poca trazabilidad. Una herramienta personal dedicada organiza tu carga diaria, mide tu
+          dedicación real y mantiene un registro técnico consistente.
+        </p>
+        <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+            <span>Ordena tu seguimiento diario por tipo de atención (INC, REQ, EVO, PRY, SOP), funcional y Service Manager.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+            <span>Sustituye anotaciones manuales por un modelo estructurado, rápido de consultar y libre de errores de formato.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="scroll-media lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
+          <img src="./assets/escena-01-bitacora-personal.webp"
+            alt="Escena 1: Transición desde planillas dispersas hacia bitácora estructurada para consultores SAP"
+            class="aspect-video w-full rounded-xl object-cover" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 02 (Invertida en desktop) -->
+    <section class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="scroll-media order-2 lg:order-1 lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
+          <img src="./assets/escena-02-dashboard-fiori.webp"
+            alt="Escena 2: Dashboard SAPUI5 con 4 indicadores GenericTile, filtros combinados y estados semánticos"
+            class="aspect-video w-full rounded-xl object-cover" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="scroll-text order-1 lg:order-2 lg:col-span-5">
+        <span class="font-mono text-xs font-medium text-brand-400">02 // VISIBILIDAD EN TIEMPO REAL</span>
+        <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+          Tus métricas de esfuerzo en un dashboard Fiori intuitivo
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          La vista principal integra cuatro <code class="font-mono text-xs text-slate-200">sap.m.GenericTile</code> que
+          actualizan en vivo tus horas acumuladas, tickets visibles, evolución de proyectos y soporte. Su barra de
+          filtros combinados permite auditar cualquier periodo o frente operativo en segundos.
+        </p>
+        <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
+            <span>Balance claro entre tiempo invertido en construcción (EVO + PRY) y atención operativa (INC + SOP).</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400"></span>
+            <span>Tabla interactiva con estados semánticos (<code
+                class="font-mono text-xs text-slate-300">sap.m.ObjectStatus</code>) y acciones directas de mantenimiento por registro.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ESCENA 03 -->
+    <section class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="scroll-text lg:col-span-5">
+        <span class="font-mono text-xs font-medium text-brand-400">03 // REGISTRO ÁGIL Y CONCILIACIÓN</span>
+        <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+          Captura estandarizada y exportación lista para cierre de mes
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          El diálogo modal (<code class="font-mono text-xs text-slate-200">RegistroDialog</code>) agiliza el ingreso y
+          edición de horas mediante catálogos normalizados (<code class="font-mono text-xs text-slate-200">ComboBox</code>)
+          y validaciones. Al cierre del periodo, <code
+            class="font-mono text-xs text-slate-200">sap.ui.export.Spreadsheet</code> genera reportes <code
+            class="font-mono text-xs text-slate-200">.xlsx</code> limpios según los filtros activos para conciliar
+          imputaciones.
+        </p>
+        <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+            <span>Minimiza la fricción administrativa con campos validados en cliente/servidor y listas controladas.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+            <span>Facilita la conciliación mensual de horas mediante exportación nativa a Excel en un clic.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="scroll-media lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
+          <img src="./assets/escena-03-registro-exportacion.webp"
+            alt="Escena 3: Diálogo modal RegistroDialog con catálogos ComboBox y exportación a Excel .xlsx"
+            class="aspect-video w-full rounded-xl object-cover" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 04 (Invertida en desktop) -->
+    <section class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="scroll-media order-2 lg:order-1 lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-slate-800 bg-surface-800/60 p-3 shadow-xl">
+          <img src="./assets/escena-04-arquitectura-clean-core.webp"
+            alt="Escena 4: Diagrama de arquitectura Clean Core desacoplada con SAPUI5, OData V4, SAP CAP y SQLite"
+            class="aspect-video w-full rounded-xl object-cover" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="scroll-text order-1 lg:order-2 lg:col-span-5">
+        <span class="font-mono text-xs font-medium text-brand-400">04 // ARQUITECTURA CLEAN CORE</span>
+        <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+          Base moderna, liviana y preparada para evolucionar contigo
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          Construida bajo principios Clean Core (SAPUI5 → OData V4 → SAP CAP → SQLite), opera localmente con datos
+          reproducibles sin dependencias pesadas. Su diseño desacoplado permite migrar a PostgreSQL o SAP BTP y extender
+          el modelo.
+        </p>
+        <ul class="mt-6 space-y-2.5 text-sm text-slate-400">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+            <span>Stack estándar SAP moderno, modular y listo para entornos de desarrollo local o nube (BTP).</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+            <span>Arquitectura extensible hacia notas técnicas, referencias documentales y analítica personal.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ARQUITECTURA, STACK Y RETORNO -->
+  <section class="mx-auto mt-16 max-w-4xl px-6 py-20 text-center border-t border-slate-800/60">
+    <p class="font-mono text-xs uppercase tracking-widest text-slate-400">Stack de la Herramienta</p>
+    <div class="mt-4 flex flex-wrap justify-center gap-2.5 font-mono text-xs">
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">SAPUI5 (sap_horizon)</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">SAP CAP (Node.js)</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">OData V4</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">SQLite / SAP BTP</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">CDS</span>
+      <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">Clean Core</span>
+    </div>
+
+    <!-- Resumen Técnico / Arquitectura -->
+    <div class="mt-10 rounded-2xl border border-slate-800 bg-surface-800/50 p-6 sm:p-8 text-left backdrop-blur-sm">
+      <div class="font-mono text-xs uppercase tracking-wider text-brand-400">Resumen Técnico y Arquitectura</div>
+      <h2 class="mt-2 text-lg font-bold text-white sm:text-xl">
+        Flujo Clean Core: SAPUI5 (sap_horizon) → OData V4 → SAP CAP (Node.js) → SQLite / SAP BTP
+      </h2>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Capa de Presentación</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Interfaz Fiori con tema <code class="font-mono text-xs text-slate-200">sap_horizon</code>, 4 KPIs en vivo
+            con <code class="font-mono text-xs text-slate-200">sap.m.GenericTile</code> y tabla con estados semánticos
+            <code class="font-mono text-xs text-slate-200">sap.m.ObjectStatus</code>.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Captura y Exportación</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Modal <code class="font-mono text-xs text-slate-200">RegistroDialog</code> con catálogos normalizados y
+            exportación nativa cliente a <code class="font-mono text-xs text-slate-200">.xlsx</code> mediante <code
+              class="font-mono text-xs text-slate-200">sap.ui.export.Spreadsheet</code>.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Servicio CAP &amp; OData V4</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Modelado CDS y lógica de servicio en SAP CAP (Node.js) exponiendo endpoints OData V4 con validaciones de
+            negocio y datos de prueba reproducibles.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Persistencia Portátil</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Base ligera en SQLite para ejecución local inmediata, desacoplada por CDS para migrar sin fricción a
+            PostgreSQL o SAP BTP.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 rounded-2xl border border-slate-800 bg-surface-800/60 p-8 sm:p-10 backdrop-blur-sm">
+      <h2 class="text-xl font-bold text-white sm:text-2xl">
+        Explora el código fuente o vuelve al portafolio
+      </h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm text-slate-400">
+        Revisa el repositorio Open Source en GitHub o continúa recorriendo los proyectos destacados.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+        <a href="https://github.com/linares-it/fiori-cap-hours-tracker" target="_blank" rel="noopener noreferrer"
+          class="rounded-lg bg-brand-600 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-500 transition-colors">
+          Ver Repositorio en GitHub ↗
+        </a>
+        <a href="../../#proyectos"
+          class="rounded-lg border border-slate-700 bg-surface-900 px-6 py-3 text-sm font-semibold text-slate-300 hover:border-slate-500 hover:text-white transition-colors">
+          ← Volver al Portafolio
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navegación entre proyectos -->
+  <nav aria-label="Navegación entre proyectos" class="mx-auto max-w-4xl px-6 pb-16">
+    <div class="grid gap-4 border-t border-slate-800/60 pt-8 sm:grid-cols-2">
+      <a href="../../#proyectos"
+        class="group flex flex-col rounded-xl border border-slate-800 bg-surface-800/40 p-5 hover:border-brand-500/60 transition-colors">
+        <span class="font-mono text-xs text-slate-500">← VOLVER AL PORTAFOLIO</span>
+        <span class="mt-1 text-sm font-semibold text-slate-200 group-hover:text-white">
+          Todos los proyectos y repositorios
+        </span>
+      </a>
+
+      <a href="../servicio-tecnico/"
+        class="group flex flex-col items-start sm:items-end rounded-xl border border-slate-800 bg-surface-800/40 p-5 hover:border-brand-500/60 transition-colors text-left sm:text-right">
+        <span class="font-mono text-xs text-brand-400">SIGUIENTE PROYECTO →</span>
+        <span class="mt-1 text-sm font-semibold text-slate-200 group-hover:text-white">
+          Servicio Técnico — Gestión Integral de OT
+        </span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-surface-950/90 py-8">
+    <div
+      class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-slate-500 sm:flex-row">
+      <div class="font-mono font-semibold text-slate-300">LINARES<span class="text-brand-400">-IT</span></div>
+      <div>© 2026 Eduardo Linares Peñailillo · Santiago, Chile</div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
