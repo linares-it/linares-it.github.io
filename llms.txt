@@ -13,6 +13,7 @@
 - [SAP ABAP MT940](https://linares-it.github.io/proyectos/sap-abap-mt940/): Automated financial bank statement processing suite for SAP ECC FI using ABAP OO Adapter/Wrapper orchestration over FF_5.
 - [FaceAudit AI](https://linares-it.github.io/proyectos/face-audit/): 100% local Python tool (local executable v0.1.0 with automated tests) to audit visual consistency on own or authorized graphic assets, characters, and portraits using DeepFace (Facenet512 base model) and Flet Material 3, with no external data transfer or biometric database storage.
 - [Ecosistema POS, Inventario y Trazabilidad Operativa](https://linares-it.github.io/proyectos/ecosistema-pos/): End-to-end commercial sales and configurable catalog solution (private repo): offline-first Android POS with duplicate-free sync, movement-history inventory, purchases, stock counts, margin calculation, AI invoice OCR, and centralized control panel.
+- [Control de Horas SAP (HH) — Fiori CAP Tracker](https://linares-it.github.io/proyectos/fiori-cap-hours-tracker/): Herramienta de gestión personal de horas y estadísticas para consultores SAP con arquitectura Clean Core (SAPUI5 sap_horizon, SAP CAP Node.js, OData V4, SQLite y exportación nativa a Excel).
 
 ## Official Profiles
 - Website: https://linares-it.github.io/
