@@ -413,10 +413,54 @@
       <span class="rounded-md border border-slate-800 bg-surface-800/80 px-3 py-1.5 text-slate-300">Gemini API</span>
     </div>
 
-    <div class="mt-10 rounded-xl border border-slate-800/80 bg-surface-800/40 px-5 py-4 text-left backdrop-blur-sm">
-      <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">
-        <strong class="font-semibold text-white">Alcance técnico:</strong> Solución integral diseñada para vender y controlar la operación comercial sobre un catálogo configurable de categorías, subcategorías y productos. El repositorio se mantiene privado; alrededor del punto de venta integra operación offline-first con sincronización sin duplicados, inventario basado en historial de movimientos, compras, conteo de inventario, cálculo de márgenes y un panel de control centralizado.
-      </p>
+    <!-- Resumen Técnico / Arquitectura -->
+    <div class="mt-10 rounded-2xl border border-slate-800 bg-surface-800/50 p-6 sm:p-8 text-left backdrop-blur-sm">
+      <div class="font-mono text-xs uppercase tracking-wider text-brand-400">Resumen Técnico y Arquitectura</div>
+      <h2 class="mt-2 text-lg font-bold text-white sm:text-xl">
+        Arquitectura End-to-End: Android POS (Kotlin) + Backend TypeScript/Node.js + Web React + PostgreSQL
+      </h2>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Cliente POS Android</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Aplicación nativa en Kotlin y Jetpack Compose diseñada para velocidad en mesón y ruta, con escaneo
+            inalámbrico por código de barras, selector Detalle/Mayorista en un toque y resguardo de márgenes y costos
+            internos.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Continuidad y Sincronización</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Operación offline-first con manejo inteligente de stock negativo para aislar desviaciones sin frenar la venta,
+            respaldada por bloqueo transaccional en backend (TypeScript / Node.js) para evitar ventas duplicadas al
+            sincronizar.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Gobernanza y Kardex</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Consola web administrativa en React sobre PostgreSQL con libro mayor de inventario auditado por cadena de
+            movimientos (<code class="font-mono text-xs text-slate-200">stockActual = Σ movimientos</code>), conteo de
+            inventario, validación de proveedores y cálculo de margen bruto en tiempo real.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Ingesta Documental con IA</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Procesamiento de facturas de proveedores con Gemini API mediante extracción OCR hacia salida JSON estricta y
+            reglas de validación previas al ingreso de stock, actualizando cantidades, totales y costos unitarios.
+          </p>
+        </div>
+      </div>
+      <div class="mt-5 rounded-xl border border-slate-800/80 bg-surface-900/40 px-4 py-3 text-left">
+        <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">
+          <strong class="font-semibold text-white">Alcance técnico:</strong> Solución integral diseñada para vender y
+          controlar la operación comercial sobre un catálogo configurable de categorías, subcategorías y productos. El
+          repositorio se mantiene privado; alrededor del punto de venta integra operación offline-first con
+          sincronización sin duplicados, inventario basado en historial de movimientos, compras, conteo de inventario,
+          cálculo de márgenes y un panel de control centralizado.
+        </p>
+      </div>
     </div>
 
     <div class="mt-8 rounded-2xl border border-slate-800 bg-surface-800/60 p-8 sm:p-10 backdrop-blur-sm">

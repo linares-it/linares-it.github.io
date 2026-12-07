@@ -467,10 +467,76 @@
         / mypy</span>
     </div>
 
-    <div class="mt-10 rounded-xl border border-slate-800/80 bg-surface-800/40 px-5 py-4 text-left backdrop-blur-sm">
-      <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">
-        <strong class="font-semibold text-white">Alcance y uso responsable:</strong> FaceAudit opera 100 % en local sin enviar imágenes a servidores externos ni almacenar bases de datos biométricas. Está diseñado para auditar consistencia visual en activos gráficos, personajes o retratos propios y debidamente autorizados.
-      </p>
+    <!-- Resumen Técnico / Arquitectura -->
+    <div class="mt-10 rounded-2xl border border-slate-800 bg-surface-800/50 p-6 sm:p-8 text-left backdrop-blur-sm">
+      <div class="font-mono text-xs uppercase tracking-wider text-brand-400">Resumen Técnico y Arquitectura</div>
+      <h2 class="mt-2 text-lg font-bold text-white sm:text-xl">
+        Monorepo src/ Desacoplado: core/ (DeepFace) → GUI Flet Material 3 + CLI Dual
+      </h2>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Arquitectura Desacoplada</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Monorepo limpio en <code class="font-mono text-xs text-slate-200">src/</code> donde
+            <code class="font-mono text-xs text-slate-200">core/</code> concentra la lógica biométrica aislada de las
+            interfaces: aplicación de escritorio visual-first en Flet 1.x Material 3
+            (<code class="font-mono text-xs text-slate-200">page.run_thread</code> y KPIs filtrables) y CLI dual
+            (<code class="font-mono text-xs text-slate-200">face-audit</code> guiado o por flags
+            <code class="font-mono text-xs text-slate-200">-f</code>,
+            <code class="font-mono text-xs text-slate-200">-b</code>,
+            <code class="font-mono text-xs text-slate-200">--modelo</code>).
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Motor Biométrico Local</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Inferencia 100 % local vía <code class="font-mono text-xs text-slate-200">DeepFace.find</code> sobre
+            TensorFlow / <code class="font-mono text-xs text-slate-200">tf-keras</code> con carga diferida, modelos
+            intercambiables (<code class="font-mono text-xs text-slate-200">Facenet512</code>,
+            <code class="font-mono text-xs text-slate-200">ArcFace</code>,
+            <code class="font-mono text-xs text-slate-200">VGG-Face</code>,
+            <code class="font-mono text-xs text-slate-200">SFace</code>) y detectores
+            (<code class="font-mono text-xs text-slate-200">RetinaFace</code>,
+            <code class="font-mono text-xs text-slate-200">MTCNN</code>), aislando fallos por archivo sin abortar el
+            lote.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Umbrales y Distancia Coseno</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Clasificación por menor distancia coseno calibrada para
+            <code class="font-mono text-xs text-slate-200">Facenet512</code> en tres niveles:
+            <code class="font-mono text-xs text-slate-200">Preservada</code> (<code class="font-mono text-xs text-slate-200">&lt; 0.40</code>),
+            <code class="font-mono text-xs text-slate-200">Parcial</code> (<code class="font-mono text-xs text-slate-200">0.40–0.59</code>) y
+            <code class="font-mono text-xs text-slate-200">Débil / Sin Coincidencia</code> (<code class="font-mono text-xs text-slate-200">&ge; 0.60</code>),
+            auditando lotes <code class="font-mono text-xs text-slate-200">.jpg</code> y
+            <code class="font-mono text-xs text-slate-200">.png</code> con comparativa lado a lado.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Reportes, Distribución y Calidad</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Exportación con Pandas / OpenPyXL a
+            <code class="font-mono text-xs text-slate-200">reporte_auditoria.xlsx</code>,
+            <code class="font-mono text-xs text-slate-200">reporte_auditoria.csv</code> (BOM UTF-8) y
+            <code class="font-mono text-xs text-slate-200">log_auditoria.txt</code> incremental. Empaquetado en
+            <code class="font-mono text-xs text-slate-200">.whl</code> y binarios Windows
+            (<code class="font-mono text-xs text-slate-200">FaceAudit.exe</code>,
+            <code class="font-mono text-xs text-slate-200">face-audit.exe</code>) con PyInstaller, respaldado por
+            <code class="font-mono text-xs text-slate-200">uv</code>,
+            <code class="font-mono text-xs text-slate-200">pytest</code>,
+            <code class="font-mono text-xs text-slate-200">ruff</code> y
+            <code class="font-mono text-xs text-slate-200">mypy</code>.
+          </p>
+        </div>
+      </div>
+      <div class="mt-5 rounded-xl border border-slate-800/80 bg-surface-900/40 px-4 py-3 text-left">
+        <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">
+          <strong class="font-semibold text-white">Alcance y uso responsable:</strong> FaceAudit opera 100 % en local
+          sin enviar imágenes a servidores externos ni almacenar bases de datos biométricas. Está diseñado para auditar
+          consistencia visual en activos gráficos, personajes o retratos propios y debidamente autorizados.
+        </p>
+      </div>
     </div>
 
     <div class="mt-8 rounded-2xl border border-slate-800 bg-surface-800/60 p-8 sm:p-10 backdrop-blur-sm">
