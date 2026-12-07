@@ -82,7 +82,7 @@ linares-it.github.io/
 │       ├── sap-mt940-card.webp
 │       ├── face-audit-card.webp
 │       └── pos-tablet-zebra.webp
-├── proyectos/                           # Páginas individuales de casos de estudio (narrativa en 4 escenas)
+├── proyectos/                           # Páginas individuales de casos de estudio (descripción de funcionalidades del proyecto)
 │   ├── servicio-tecnico/
 │   │   ├── index.html
 │   │   └── assets/                      # hero-servicio-tecnico.webp + escena-01..04.webp
@@ -132,7 +132,7 @@ Cada archivo HTML define exactamente el mismo objeto `tailwind.config`:
   1. Fondo fijo atmosférico: usar un degradado radial CSS acorde a la categoría (`rgba(59,130,246,0.12)` para proyectos corporativos; `rgba(16,185,129,0.10)` para Open Source) sobre el degradado oscuro base, más un slot opcional (comentado o activo) para foto ambiental dedicada (`./assets/bg-<slug>.webp` con `opacity-15 blur-sm scale-105`). **Prohibido reutilizar capturas de interfaz (`hero-*.webp` / `01-hero-gui.webp`) como fondo difuminado.**
   2. `<header>` sticky con enlace `← Volver al Portafolio` (`../../#proyectos`), marca `EL / LINARES-IT` (`../../`) y barra `.reading-progress`.
   3. Hero del proyecto con badge `font-mono` (mismo código de color por categoría que el carrusel: `brand`, `emerald` o `amber`), `<h1>`, resumen, grid de pilares y captura principal.
-  4. `<main>` con 4 escenas numeradas (`01 //` a `04 //`) alternando columnas en desktop (`order-2 lg:order-1` y `order-1 lg:order-2`) usando `.scroll-text` y `.scroll-media`. Las imágenes de las 4 escenas deben usar siempre `aspect-video w-full rounded-xl object-cover` (prohibido usar alturas fijas como `h-64 sm:h-80`). Cada párrafo `<p>` de escena debe mantenerse entre **30 y 38 palabras** para alinear verticalmente con la imagen; el detalle técnico va en los bullets `<ul>`, evitando repetir lo que ya dice el `<h2>` o los bullets.
+  4. `<main>` precedido por el comentario `<!-- DESCRIPCIÓN DE FUNCIONALIDADES DEL PROYECTO (SCROLL-DRIVEN) -->` con 4 escenas numeradas (`01 //` a `04 //`, delimitadas con `<!-- ESCENA 01 -->`..`<!-- ESCENA 04 -->`) alternando columnas en desktop (`order-2 lg:order-1` y `order-1 lg:order-2`) usando `.scroll-text` y `.scroll-media`. Las imágenes de las 4 escenas deben usar siempre `aspect-video w-full rounded-xl object-cover` (prohibido usar alturas fijas como `h-64 sm:h-80`). Cada párrafo `<p>` de escena debe mantenerse entre **30 y 38 palabras** para alinear verticalmente con la imagen; el detalle técnico va en los bullets `<ul>`, evitando repetir lo que ya dice el `<h2>` o los bullets.
   5. Bloque "Stack de la Solución/Herramienta", CTA de cierre, `<nav aria-label="Navegación entre proyectos">` con cadena secuencial cerrada (`SIGUIENTE PROYECTO →` en el orden exacto del carrusel) y `<footer>`.
 - **Imágenes:** Preferir formato `.webp`, bordes `rounded-xl`, `object-cover` y `loading="lazy"` en imágenes fuera del primer pantallazo. En `proyectos/<slug>/assets/`, numerar las imágenes de escenas (`01-*.webp`, `02-*.webp`, etc.).
 - **Iconos y enlaces externos:** Usar `<svg>` inline con `fill="currentColor"` o `stroke="currentColor"`. Todo enlace externo debe incluir `target="_blank" rel="noopener noreferrer"`.
@@ -161,4 +161,5 @@ Cada archivo HTML define exactamente el mismo objeto `tailwind.config`:
    - Respetar estrictamente la marca `Linares-it` / `LINARES-IT` y cierres `| Linares-it` en `<title>`, `og:title` y `twitter:title` (nunca `Linares.IT` ni `Linares IT`).
    - Mantener tono técnico directo (sin humo ni adjetivos grandilocuentes).
    - En `proyectos/<slug>/index.html`: usar fondo con gradiente radial por categoría más slot opcional `./assets/bg-<slug>.webp` (sin reutilizar `hero-*.webp`), badge del Hero con el color de categoría del carrusel, imágenes de las 4 escenas con `aspect-video w-full rounded-xl object-cover`, párrafos `<p>` de **30 a 38 palabras**, y mantener la cadena cerrada de `SIGUIENTE PROYECTO →` en el orden exacto del carrusel (sin bucles rotos ni proyectos huérfanos).
+   - Al refactorizar o agregar nuevos proyectos, los únicos literales y comentarios válidos para identificar el bloque principal `<main>` y su documentación son `"descripción de funcionalidades del proyecto"` y `"DESCRIPCIÓN DE FUNCIONALIDADES DEL PROYECTO"`; para cada sub-bloque individual y su atributo `alt` deben usarse únicamente las palabras `"escena"` y `"ESCENA"` (`<!-- ESCENA 01 -->`..`<!-- ESCENA 04 -->`, `alt="Escena ..."`).
 10. **No modificar copy de identidad sin permiso:** No alterar datos biográficos, enlaces de contacto (`linares-it`) ni textos de casos de estudio salvo que la tarea lo requiera explícitamente.

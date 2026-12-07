@@ -33,7 +33,7 @@ linares-it.github.io/
 │   └── carousel/                        # Capturas .webp para el carrusel en index.html
 │       ├── pos-tablet-zebra.webp
 │       └── spec-audit-gui.webp
-├── proyectos/                           # Páginas individuales de casos de estudio (narrativa en 4 escenas)
+├── proyectos/                           # Páginas individuales de casos de estudio (descripción de funcionalidades del proyecto)
 │   ├── ecosistema-pos/
 │   │   ├── index.html
 │   │   └── assets/                      # 01-hero-tablet-zebra.webp .. 05-ia-ocr-facturas.webp + bg-operacion-pos.webp
