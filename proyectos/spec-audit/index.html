@@ -438,55 +438,46 @@
     <div class="mt-10 rounded-2xl border border-slate-800 bg-surface-800/50 p-6 sm:p-8 text-left backdrop-blur-sm">
       <div class="font-mono text-xs uppercase tracking-wider text-brand-400">Resumen Técnico y Arquitectura</div>
       <h2 class="mt-2 text-lg font-bold text-white sm:text-xl">
-        Monorepo Python Desacoplado: core/ → CLI + GUI Flet 1.x → Reportes Locales
+        Motor Léxico Determinista en Monorepo Python (core/ + CLI + GUI)
       </h2>
-      <div class="mt-5 grid gap-5 sm:grid-cols-2">
-        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
-          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Arquitectura Monorepo</h3>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2 text-left">
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4 text-left">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Motor de Recuperación</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-300">
-            Separación estricta de responsabilidades sobre Python 3.10+: el paquete
-            <code class="font-mono text-xs text-slate-200">core/</code> encapsula toda la lógica de auditoría sin
-            conocer la interfaz, permitiendo consumirlo desde pipelines de terminal
-            (<code class="font-mono text-xs text-slate-200">cli/</code>) o aplicación de escritorio
-            (<code class="font-mono text-xs text-slate-200">gui/</code>).
+            Indexación local en Python combinando <code class="font-mono text-xs text-slate-200">BM25Okapi</code>,
+            ponderación inversa de frecuencia (IDF) y coincidencia exacta de anclas técnicas (rutas, endpoints, tablas e
+            IDs) para clasificar requisitos (<code class="font-mono text-xs text-slate-200">NUEVA</code>,
+            <code class="font-mono text-xs text-slate-200">PARCIAL</code>,
+            <code class="font-mono text-xs text-slate-200">YA EXISTE</code>).
           </p>
         </div>
-        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
-          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Motor Determinístico</h3>
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4 text-left">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Enfoque y Alcance</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-300">
-            Indexación local del repositorio combinando recuperación léxica
-            <code class="font-mono text-xs text-slate-200">BM25Okapi</code>, ponderación inversa de frecuencia
-            (<code class="font-mono text-xs text-slate-200">IDF</code>) y coincidencia exacta de anclas técnicas
-            (endpoints, rutas, tablas e IDs) con veredicto <code class="font-mono text-xs text-slate-200">NUEVA</code>,
-            <code class="font-mono text-xs text-slate-200">PARCIAL</code> o
-            <code class="font-mono text-xs text-slate-200">YA EXISTE</code>.
+            Prioriza el análisis léxico y estructural frente a modelos generativos: por diseño no evalúa paráfrasis con
+            vocabulario distinto, garantizando resultados 100 % deterministas, reproducibles, offline y sin consumo de
+            tokens.
           </p>
         </div>
-        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
-          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Interfaz Dual y Fluidez</h3>
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4 text-left">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Arquitectura Desacoplada</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-300">
-            Aplicación nativa de escritorio en Flet 1.x con ejecución asíncrona para mantener la ventana fluida durante
-            auditorías grandes, junto a interfaz CLI para automatización local sin llamadas a APIs externas.
+            Monorepo estructurado con núcleo puro en <code class="font-mono text-xs text-slate-200">core/</code> sin
+            dependencias de interfaz, consumido tanto por la herramienta
+            <code class="font-mono text-xs text-slate-200">cli/</code> de terminal como por la aplicación de escritorio
+            en Flet 1.x (<code class="font-mono text-xs text-slate-200">gui/</code>) con ejecución asíncrona.
           </p>
         </div>
-        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4 text-left">
           <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Entregables y Distribución</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-300">
-            Genera <code class="font-mono text-xs text-slate-200">informe.md</code> con ranking de coincidencias y
-            <code class="font-mono text-xs text-slate-200">resumen.csv</code> (UTF-8 con BOM) listo para Excel.
-            Empaquetado reproducible con <code class="font-mono text-xs text-slate-200">uv</code>, instalación como
-            paquete <code class="font-mono text-xs text-slate-200">.whl</code> y binario portátil
-            <code class="font-mono text-xs text-slate-200">SpecAudit.exe</code> para Windows con PyInstaller.
+            Genera evidencia auditable en <code class="font-mono text-xs text-slate-200">informe.md</code> y
+            <code class="font-mono text-xs text-slate-200">resumen.csv</code> (UTF-8 con BOM para Excel), empaquetado de
+            forma reproducible con <code class="font-mono text-xs text-slate-200">uv</code>, distribuciones
+            <code class="font-mono text-xs text-slate-200">.whl</code> y binario portátil
+            <code class="font-mono text-xs text-slate-200">SpecAudit.exe</code> vía PyInstaller.
           </p>
         </div>
-      </div>
-      <div class="mt-5 rounded-xl border border-slate-800/80 bg-surface-900/40 px-4 py-3 text-left">
-        <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">
-          <strong class="font-semibold text-white">Enfoque y alcance:</strong> Spec-Audit prioriza análisis léxico y
-          anclas técnicas en lugar de IA generativa. Por diseño, no evalúa paráfrasis con vocabulario distinto; a cambio,
-          garantiza resultados deterministas, cero costo en tokens y ejecución completamente offline sobre repositorios
-          locales.
-        </p>
       </div>
     </div>
 
