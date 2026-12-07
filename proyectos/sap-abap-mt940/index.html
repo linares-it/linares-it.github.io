@@ -449,41 +449,39 @@
       <h2 class="mt-2 text-lg font-bold text-white sm:text-xl">
         Orquestación ABAP OO con patrón Adapter / Wrapper sobre FF_5
       </h2>
-      <div class="mt-5 grid gap-5 sm:grid-cols-2">
-        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
+      <div class="mt-5 grid gap-5 sm:grid-cols-2 text-left">
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4 text-left">
           <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Arquitectura y Rol</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-300">
-            Diseñada y desarrollada dentro de un servicio de consultoría AMS empresarial en SAP ECC (FI). Aísla la lógica
-            de negocio respecto de la presentación y del núcleo estándar mediante interfaces en ABAP OO y un patrón
-            Adapter / Wrapper sobre <code class="font-mono text-xs text-slate-200">FF_5</code>.
+            Diseñada y desarrollada dentro de un servicio de consultoría AMS empresarial en SAP ECC (FI), aislando la
+            lógica de negocio mediante interfaces ABAP OO y un patrón Adapter / Wrapper sobre la transacción estándar
+            <code class="font-mono text-xs text-slate-200">FF_5</code>.
           </p>
         </div>
-        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4 text-left">
           <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Orquestación y Parametrización</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-300">
-            Automatiza la lectura desatendida por banco desde <code class="font-mono text-xs text-slate-200">AL11</code> /
-            <code class="font-mono text-xs text-slate-200">EPS2</code> en un monitor centralizado. Un panel Dynpro
-            dedicado despacha hacia vistas estándar (<code class="font-mono text-xs text-slate-200">SM30</code> y
-            <code class="font-mono text-xs text-slate-200">GS02</code>) para mantener cuentas sustitutas, rutas y tipos de
-            proceso sin intervenir el núcleo.
+            Lectura automatizada de cartolas desde directorios <code class="font-mono text-xs text-slate-200">AL11</code>
+            por sociedad y banco, gobernada desde un panel Dynpro dedicado con despacho hacia vistas estándar
+            (<code class="font-mono text-xs text-slate-200">SM30</code> y
+            <code class="font-mono text-xs text-slate-200">GS02</code>) sin modificar el núcleo.
           </p>
         </div>
-        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
-          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Reprocesos y Contingencias</h3>
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4 text-left">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Resiliencia y Reprocesos</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-300">
-            Gestor de excepciones en tres modos: reintento automático sobre errores vía
-            <code class="font-mono text-xs text-slate-200">SUBMIT</code> actualizando estado e intentos, grilla
-            <code class="font-mono text-xs text-slate-200">ALV Grid</code> para auditar registros fallidos y
-            reprocesados, y carga manual excepcional hacia <code class="font-mono text-xs text-slate-200">AL11</code>.
+            Gestor operativo con tres modos de contingencia: reintento automático vía
+            <code class="font-mono text-xs text-slate-200">SUBMIT</code> con control de intentos, monitor
+            <code class="font-mono text-xs text-slate-200">ALV Grid</code> de estados y carga manual excepcional hacia
+            <code class="font-mono text-xs text-slate-200">AL11</code>.
           </p>
         </div>
-        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4">
-          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Auditoría, Reporte y Versionamiento</h3>
+        <div class="rounded-xl border border-slate-800/80 bg-surface-900/60 p-4 text-left">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-white">Auditoría, Notificación y Versionado</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-300">
-            Trazabilidad por ejecución en <code class="font-mono text-xs text-slate-200">SLG1</code> bajo objeto
-            dedicado prefiltrado al día, reporte diario HTML automático por
-            <code class="font-mono text-xs text-slate-200">SCOT / SOST</code> con resumen por banco y detalle por
-            archivo, y versionamiento entre ambientes con <code class="font-mono text-xs text-slate-200">abapGit</code>.
+            Registro trazable en <code class="font-mono text-xs text-slate-200">SLG1</code> bajo objeto dedicado,
+            reporte diario HTML automático vía <code class="font-mono text-xs text-slate-200">SCOT/SOST</code> y
+            gestión de código fuente entre ambientes mediante <code class="font-mono text-xs text-slate-200">abapGit</code>.
           </p>
         </div>
       </div>
